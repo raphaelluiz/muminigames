@@ -4,626 +4,3314 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>MU Roomy Solver PRO</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#111827;color:#f3f4f6;font-family:Arial,sans-serif}
-.container{max-width:1100px;margin:auto;padding:25px}
-h1{margin:0 0 5px}.subtitle{color:#9ca3af;margin-bottom:25px}
-.panel{background:#1f2937;border:1px solid #374151;border-radius:12px;padding:20px;margin-bottom:18px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
-.control label{display:block;color:#9ca3af;font-size:13px;margin-bottom:5px}
-select,input,button{font-size:15px;border-radius:8px;padding:10px}
-select,input{background:#111827;color:white;border:1px solid #4b5563}
-button{border:0;cursor:pointer;font-weight:bold}
-.btn-green{background:#22c55e;color:#052e16}.btn-blue{background:#2563eb;color:white}
-.btn-red{background:#ef4444;color:white}.btn-yellow{background:#f59e0b;color:#111827}.btn-gray{background:#374151;color:white}
-.cards{display:flex;flex-wrap:wrap;gap:8px;min-height:90px}
-.card{width:62px;height:84px;background:#f9fafb;color:#111827;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:bold;border:2px solid #6b7280;position:relative}
-.card.red{color:#dc2626}.card.blue{color:#2563eb}.card.yellow{color:#ca8a04}
-.card small{position:absolute;bottom:4px;font-size:10px}
-.action{background:#111827;border:2px solid #22c55e;border-radius:12px;padding:20px}
-.action.warning{border-color:#f59e0b}.action-title{font-size:27px;font-weight:bold;color:#4ade80}
-.action.warning .action-title{color:#fbbf24}
-.keep{margin-top:15px}.keep-card,.mini-card{display:inline-block;padding:8px 11px;margin:3px;background:#f9fafb;border-radius:6px;font-weight:bold}
-.keep-card.red,.mini-card.red{color:#dc2626}.keep-card.blue,.mini-card.blue{color:#2563eb}.keep-card.yellow,.mini-card.yellow{color:#ca8a04}
-.score{font-size:42px;font-weight:bold;color:#fbbf24;margin:8px 0}
-.stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:20px}.stat-number{font-size:22px;font-weight:bold}
-.muted{color:#9ca3af}.good{color:#4ade80}.warning{color:#fbbf24}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.result{background:#111827;border:1px solid #374151;border-radius:10px;padding:14px;margin-top:10px}
-.result-title{font-weight:bold;margin-bottom:8px}.tag{display:inline-block;background:#374151;padding:4px 8px;border-radius:999px;font-size:12px;margin-left:5px}
-.buy-item{padding:9px 10px;margin:5px 0;background:#111827;border-radius:7px}
-.history-item{padding:10px;margin-top:7px;background:#111827;border-radius:8px;border-left:3px solid #4b5563}
-.round{font-weight:bold;color:#fbbf24}.empty{color:#9ca3af;padding:15px 0}
-.hidden{display:none}.big-button{margin-top:18px;font-size:18px;padding:13px 20px}
-.strategy{border:1px solid #374151;background:#111827;border-radius:9px;padding:12px;margin-top:10px}
-.strategy strong{color:#fbbf24}.target{font-size:22px;font-weight:bold}
-.note{font-size:13px;color:#9ca3af;line-height:1.5;margin-top:10px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
+
+body{
+    margin:0;
+    background:#111827;
+    color:#f3f4f6;
+    font-family:Arial,sans-serif
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:25px
+}
+
+h1{
+    margin:0 0 5px
+}
+
+.subtitle{
+    color:#9ca3af;
+    margin-bottom:25px
+}
+
+.panel{
+    background:#1f2937;
+    border:1px solid #374151;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:18px
+}
+
+.controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:end
+}
+
+.control label{
+    display:block;
+    color:#9ca3af;
+    font-size:13px;
+    margin-bottom:5px
+}
+
+select,
+input,
+button{
+    font-size:15px;
+    border-radius:8px;
+    padding:10px
+}
+
+select,
+input{
+    background:#111827;
+    color:white;
+    border:1px solid #4b5563
+}
+
+button{
+    border:0;
+    cursor:pointer;
+    font-weight:bold
+}
+
+.btn-green{
+    background:#22c55e;
+    color:#052e16
+}
+
+.btn-blue{
+    background:#2563eb;
+    color:white
+}
+
+.btn-red{
+    background:#ef4444;
+    color:white
+}
+
+.btn-yellow{
+    background:#f59e0b;
+    color:#111827
+}
+
+.btn-gray{
+    background:#374151;
+    color:white
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    min-height:90px
+}
+
+.card{
+    width:62px;
+    height:84px;
+    background:#f9fafb;
+    color:#111827;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    font-weight:bold;
+    border:2px solid #6b7280;
+    position:relative
+}
+
+.card.red{
+    color:#dc2626
+}
+
+.card.blue{
+    color:#2563eb
+}
+
+.card.yellow{
+    color:#ca8a04
+}
+
+.card small{
+    position:absolute;
+    bottom:4px;
+    font-size:10px
+}
+
+.action{
+    background:#111827;
+    border:2px solid #22c55e;
+    border-radius:12px;
+    padding:20px
+}
+
+.action.warning{
+    border-color:#f59e0b
+}
+
+.action-title{
+    font-size:27px;
+    font-weight:bold;
+    color:#4ade80
+}
+
+.action.warning .action-title{
+    color:#fbbf24
+}
+
+.keep{
+    margin-top:15px
+}
+
+.keep-card,
+.mini-card{
+    display:inline-block;
+    padding:8px 11px;
+    margin:3px;
+    background:#f9fafb;
+    border-radius:6px;
+    font-weight:bold
+}
+
+.keep-card.red,
+.mini-card.red{
+    color:#dc2626
+}
+
+.keep-card.blue,
+.mini-card.blue{
+    color:#2563eb
+}
+
+.keep-card.yellow,
+.mini-card.yellow{
+    color:#ca8a04
+}
+
+.score{
+    font-size:42px;
+    font-weight:bold;
+    color:#fbbf24;
+    margin:8px 0
+}
+
+.stats{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:20px
+}
+
+.stat-number{
+    font-size:22px;
+    font-weight:bold
+}
+
+.muted{
+    color:#9ca3af
+}
+
+.good{
+    color:#4ade80
+}
+
+.warning{
+    color:#fbbf24
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px
+}
+
+.result{
+    background:#111827;
+    border:1px solid #374151;
+    border-radius:10px;
+    padding:14px;
+    margin-top:10px
+}
+
+.result-title{
+    font-weight:bold;
+    margin-bottom:8px
+}
+
+.tag{
+    display:inline-block;
+    background:#374151;
+    padding:4px 8px;
+    border-radius:999px;
+    font-size:12px;
+    margin-left:5px
+}
+
+.buy-item{
+    padding:9px 10px;
+    margin:5px 0;
+    background:#111827;
+    border-radius:7px
+}
+
+.history-item{
+    padding:10px;
+    margin-top:7px;
+    background:#111827;
+    border-radius:8px;
+    border-left:3px solid #4b5563
+}
+
+.round{
+    font-weight:bold;
+    color:#fbbf24
+}
+
+.empty{
+    color:#9ca3af;
+    padding:15px 0
+}
+
+.hidden{
+    display:none
+}
+
+.big-button{
+    margin-top:18px;
+    font-size:18px;
+    padding:13px 20px
+}
+
+.strategy{
+    border:1px solid #374151;
+    background:#111827;
+    border-radius:9px;
+    padding:12px;
+    margin-top:10px
+}
+
+.strategy strong{
+    color:#fbbf24
+}
+
+.target{
+    font-size:22px;
+    font-weight:bold
+}
+
+.note{
+    font-size:13px;
+    color:#9ca3af;
+    line-height:1.5;
+    margin-top:10px
+}
+
+@media(max-width:700px){
+    .grid{
+        grid-template-columns:1fr
+    }
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
+
 <h1>🎴 MU Roomy — Solver PRO</h1>
-<div class="subtitle">Analisa combinações, potencial de sequência por cor e estratégia ao longo das 24 cartas.</div>
+
+<div class="subtitle">
+Analisa combinações, potencial de sequência por cor e estratégia ao longo das 24 cartas.
+</div>
+
 
 <div class="panel">
+
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px">
-<div><div class="muted">RODADA</div><div id="roundNumber" class="stat-number">1</div></div>
-<div><div class="muted">CARTAS VISTAS</div><div class="stat-number"><span id="seenCount">0</span>/24</div></div>
-<div><div class="muted">MÃO</div><div class="stat-number"><span id="handCount">0</span>/5</div></div>
-<div><div class="muted">PONTOS</div><div id="totalScore" class="stat-number">0</div></div>
-<div><div class="muted">POTENCIAL</div><div id="potentialScore" class="stat-number">0</div></div>
+
+<div>
+<div class="muted">RODADA</div>
+<div id="roundNumber" class="stat-number">1</div>
+</div>
+
+<div>
+<div class="muted">CARTAS VISTAS</div>
+<div class="stat-number">
+<span id="seenCount">0</span>/24
 </div>
 </div>
 
+<div>
+<div class="muted">MÃO</div>
+<div class="stat-number">
+<span id="handCount">0</span>/5
+</div>
+</div>
+
+<div>
+<div class="muted">PONTOS</div>
+<div id="totalScore" class="stat-number">0</div>
+</div>
+
+<div>
+<div class="muted">POTENCIAL</div>
+<div id="potentialScore" class="stat-number">0</div>
+</div>
+
+</div>
+</div>
+
+
 <div class="panel">
+
 <div class="controls">
-<div class="control"><label>Número</label><select id="number"></select></div>
-<div class="control"><label>Cor</label><select id="color">
-<option value="yellow">🟡 Amarelo</option><option value="red">🔴 Vermelho</option><option value="blue">🔵 Azul</option>
-</select></div>
-<button class="btn-green" onclick="addCard()">Adicionar carta</button>
-<button class="btn-gray" onclick="undo()">↩ Desfazer</button>
-<button class="btn-red" onclick="newGame()">Nova partida</button>
-</div>
-<div style="margin-top:15px"><input id="quickInput" placeholder="Ex.: 5 amarelo" style="width:300px" onkeydown="if(event.key==='Enter')quickAdd()"></div>
+
+<div class="control">
+<label>Número</label>
+<select id="number"></select>
 </div>
 
-<div class="panel"><strong>SUA MÃO</strong><div id="cards" class="cards" style="margin-top:15px"></div></div>
+<div class="control">
+<label>Cor</label>
+
+<select id="color">
+<option value="yellow">🟡 Amarelo</option>
+<option value="red">🔴 Vermelho</option>
+<option value="blue">🔵 Azul</option>
+</select>
+
+</div>
+
+<button class="btn-green" onclick="addCard()">
+Adicionar carta
+</button>
+
+<button class="btn-gray" onclick="undo()">
+↩ Desfazer
+</button>
+
+<button class="btn-red" onclick="newGame()">
+Nova partida
+</button>
+
+</div>
+
+
+<div style="margin-top:15px">
+
+<input
+id="quickInput"
+placeholder="Ex.: 5 amarelo"
+style="width:300px"
+onkeydown="if(event.key==='Enter')quickAdd()">
+
+</div>
+
+</div>
+
 
 <div class="panel">
-<div class="muted">DECISÃO ESTRATÉGICA</div>
-<div id="action" class="action"><div class="action-title">Aguardando 5 cartas</div><div class="muted">Informe sua mão atual.</div></div>
+
+<strong>SUA MÃO</strong>
+
+<div
+id="cards"
+class="cards"
+style="margin-top:15px">
 </div>
+
+</div>
+
+
+<div class="panel">
+
+<div class="muted">
+DECISÃO ESTRATÉGICA
+</div>
+
+<div id="action" class="action">
+
+<div class="action-title">
+Aguardando 5 cartas
+</div>
+
+<div class="muted">
+Informe sua mão atual.
+</div>
+
+</div>
+
+</div>
+
 
 <div id="drawPanel" class="panel hidden">
-<div class="muted">🃏 PRÓXIMA CARTA</div><h2>Informe a carta que você recebeu</h2>
+
+<div class="muted">
+🃏 PRÓXIMA CARTA
+</div>
+
+<h2>
+Informe a carta que você recebeu
+</h2>
+
 <div class="controls">
-<div class="control"><label>Número</label><select id="drawNumber"></select></div>
-<div class="control"><label>Cor</label><select id="drawColor">
-<option value="yellow">🟡 Amarelo</option><option value="red">🔴 Vermelho</option><option value="blue">🔵 Azul</option>
-</select></div>
-<button class="btn-blue" onclick="receiveCard()">Recebi esta carta</button>
+
+<div class="control">
+<label>Número</label>
+<select id="drawNumber"></select>
 </div>
+
+<div class="control">
+
+<label>Cor</label>
+
+<select id="drawColor">
+<option value="yellow">🟡 Amarelo</option>
+<option value="red">🔴 Vermelho</option>
+<option value="blue">🔵 Azul</option>
+</select>
+
 </div>
+
+<button class="btn-blue" onclick="receiveCard()">
+Recebi esta carta
+</button>
+
+</div>
+
+</div>
+
 
 <div class="grid">
+
+
 <div class="panel">
-<div class="muted">MELHOR COMBINAÇÃO IMEDIATA</div>
-<div id="score" class="score">0</div>
-<div id="summary">Aguardando análise.</div>
+
+<div class="muted">
+MELHOR COMBINAÇÃO IMEDIATA
+</div>
+
+<div id="score" class="score">
+0
+</div>
+
+<div id="summary">
+Aguardando análise.
+</div>
+
 <div class="stats">
-<div><div id="comboCount" class="stat-number">0</div><div class="muted">Combinações</div></div>
-<div><div id="usedCount" class="stat-number">0</div><div class="muted">Cartas usadas</div></div>
+
+<div>
+<div id="comboCount" class="stat-number">0</div>
+<div class="muted">Combinações</div>
 </div>
+
+<div>
+<div id="usedCount" class="stat-number">0</div>
+<div class="muted">Cartas usadas</div>
 </div>
+
+</div>
+
+</div>
+
+
 <div class="panel">
-<div class="muted">🧠 PLANO</div>
-<div id="strategy"><div class="empty">Aguardando análise.</div></div>
+
+<div class="muted">
+🧠 PLANO
+</div>
+
+<div id="strategy">
+<div class="empty">
+Aguardando análise.
 </div>
 </div>
 
-<div class="panel"><div class="muted">COMBINAÇÕES DISPONÍVEIS</div><div id="results"><div class="empty">Aguardando análise.</div></div></div>
-<div class="panel"><div class="muted">🎯 CARTAS-ALVO / PRIORIDADE DE SEQUÊNCIA</div><div id="buyList"><div class="empty">Aguardando análise.</div></div></div>
-<div class="panel"><div class="muted">🗂 CARTAS JÁ VISTAS</div><div id="seenCards"><div class="empty">Nenhuma carta.</div></div></div>
-<div class="panel"><div class="muted">📜 HISTÓRICO</div><div id="history"><div class="empty">A partida ainda não começou.</div></div></div>
 </div>
+
+</div>
+
+
+<div class="panel">
+
+<div class="muted">
+COMBINAÇÕES DISPONÍVEIS
+</div>
+
+<div id="results">
+<div class="empty">
+Aguardando análise.
+</div>
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<div class="muted">
+🎯 CARTAS-ALVO / PRIORIDADE DE SEQUÊNCIA
+</div>
+
+<div id="buyList">
+<div class="empty">
+Aguardando análise.
+</div>
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<div class="muted">
+🗂 CARTAS JÁ VISTAS
+</div>
+
+<div id="seenCards">
+<div class="empty">
+Nenhuma carta.
+</div>
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<div class="muted">
+📜 HISTÓRICO
+</div>
+
+<div id="history">
+<div class="empty">
+A partida ainda não começou.
+</div>
+</div>
+
+</div>
+
+</div>
+
 
 <script>
-const COLORS={red:"🔴",blue:"🔵",yellow:"🟡"};
-const COLOR_NAMES={red:"Vermelho",blue:"Azul",yellow:"Amarelo"};
+
+const COLORS={
+    red:"🔴",
+    blue:"🔵",
+    yellow:"🟡"
+};
+
+const COLOR_NAMES={
+    red:"Vermelho",
+    blue:"Azul",
+    yellow:"Amarelo"
+};
+
 
 /*
- Regras de pontuação informadas para este solver:
- sequência da mesma cor:
- 3 = 50, 4 = 60, 5 = 70, 6 = 80, 7 = 90, 8 = 100.
- Sequência com cores diferentes recebe menos pontos.
- Trinca recebe pontuação própria.
-*/
-const SAME_COLOR_SCORE={3:50,4:60,5:70,6:80,7:90,8:100};
-const MIXED_SCORE={3:10,4:20,5:30,6:40,7:50,8:60};
-const TRIPLE_SCORE={1:20,2:30,3:40,4:50,5:60,6:70,7:80,8:90};
+=========================================================
+PONTUAÇÃO
+=========================================================
 
-let hand=[],seenCards=[],discardedCards=[],history=[];
-let round=1,totalScore=0,gameFinished=false;
+Estas são as regras que estamos usando como referência.
+
+IMPORTANTE:
+789 da mesma cor = 100 pontos.
+
+Quanto maior a sequência da mesma cor,
+maior a prioridade estratégica.
+*/
+
+const SAME_COLOR_SCORE={
+    3:50,
+    4:60,
+    5:70,
+    6:80,
+    7:90,
+    8:100
+};
+
+const MIXED_SCORE={
+    3:10,
+    4:20,
+    5:30,
+    6:40,
+    7:50,
+    8:60
+};
+
+const TRIPLE_SCORE={
+    1:20,
+    2:30,
+    3:40,
+    4:50,
+    5:60,
+    6:70,
+    7:80,
+    8:90
+};
+
+
+let hand=[];
+let seenCards=[];
+let discardedCards=[];
+let history=[];
+
+let round=1;
+let totalScore=0;
+let gameFinished=false;
+
+
+/*
+=========================================================
+SELECTS
+=========================================================
+*/
 
 function fillSelect(id){
+
     const el=document.getElementById(id);
+
     for(let i=1;i<=8;i++){
+
         const o=document.createElement("option");
-        o.value=i;o.textContent=i;el.appendChild(o);
+
+        o.value=i;
+        o.textContent=i;
+
+        el.appendChild(o);
     }
 }
-fillSelect("number");fillSelect("drawNumber");
 
-function key(c){return c.number+"-"+c.color}
-function seen(n,c){return seenCards.some(x=>x.number===n&&x.color===c)}
-function register(c){if(!seen(c.number,c.color))seenCards.push({number:c.number,color:c.color})}
+fillSelect("number");
+fillSelect("drawNumber");
+
+
+/*
+=========================================================
+UTILIDADES
+=========================================================
+*/
+
+function seen(n,c){
+
+    return seenCards.some(
+        x=>x.number===n && x.color===c
+    );
+}
+
+
+function register(c){
+
+    if(!seen(c.number,c.color)){
+
+        seenCards.push({
+            number:c.number,
+            color:c.color
+        });
+
+    }
+
+}
+
+
 function deck(){
+
     const d=[];
-    for(let n=1;n<=8;n++)for(const color of ["red","blue","yellow"])d.push({number:n,color});
+
+    for(let n=1;n<=8;n++){
+
+        for(const color of ["red","blue","yellow"]){
+
+            d.push({
+                number:n,
+                color:color
+            });
+
+        }
+
+    }
+
     return d;
 }
-function available(){return deck().filter(c=>!seen(c.number,c.color))}
+
+
+function available(){
+
+    return deck().filter(
+        c=>!seen(c.number,c.color)
+    );
+
+}
+
+
+/*
+=========================================================
+COMBINAÇÕES
+=========================================================
+*/
 
 function combinations(cards){
-    const out=[];
-    const add=(arr,type,score)=>out.push({cards:[...arr],type,score});
 
-    // Trincas: mesmo número, três cores.
+    const out=[];
+
+    const add=(arr,type,score)=>{
+
+        out.push({
+            cards:[...arr],
+            type:type,
+            score:score
+        });
+
+    };
+
+
+    /*
+    TRINCA
+    */
+
     for(let n=1;n<=8;n++){
-        const a=cards.filter(c=>c.number===n);
-        if(a.length===3)add(a,`Trinca de ${n}`,TRIPLE_SCORE[n]);
+
+        const a=cards.filter(
+            c=>c.number===n
+        );
+
+        if(a.length===3){
+
+            add(
+                a,
+                `Trinca de ${n}`,
+                TRIPLE_SCORE[n]
+            );
+
+        }
+
     }
 
-    // Sequências por cor.
-    for(let len=3;len<=8;len++){
-        for(let start=1;start+len-1<=8;start++){
-            const nums=Array.from({length:len},(_,i)=>start+i);
 
-            for(const color of ["red","blue","yellow"]){
-                const seq=nums.map(n=>cards.find(c=>c.number===n&&c.color===color));
-                if(seq.every(Boolean))add(seq,`Sequência ${len} — ${COLOR_NAMES[color]}`,SAME_COLOR_SCORE[len]);
+    /*
+    SEQUÊNCIAS
+    */
+
+    for(let len=3;len<=8;len++){
+
+        for(
+            let start=1;
+            start+len-1<=8;
+            start++
+        ){
+
+            const nums=Array.from(
+                {length:len},
+                (_,i)=>start+i
+            );
+
+
+            /*
+            MESMA COR
+            */
+
+            for(
+                const color of
+                ["red","blue","yellow"]
+            ){
+
+                const seq=nums.map(
+                    n=>cards.find(
+                        c=>
+                        c.number===n &&
+                        c.color===color
+                    )
+                );
+
+                if(seq.every(Boolean)){
+
+                    add(
+                        seq,
+                        `Sequência ${len} — ${COLOR_NAMES[color]}`,
+                        SAME_COLOR_SCORE[len]
+                    );
+
+                }
+
             }
 
-            // Sequência mista: uma carta por número, pelo menos duas cores.
-            const opts=nums.map(n=>cards.filter(c=>c.number===n));
+
+            /*
+            SEQUÊNCIA MISTA
+            */
+
+            const opts=nums.map(
+                n=>cards.filter(
+                    c=>c.number===n
+                )
+            );
+
             if(opts.every(x=>x.length)){
+
                 const build=(i,arr)=>{
+
                     if(i===opts.length){
-                        if(new Set(arr.map(c=>c.color)).size>=2)
-                            add(arr,`Sequência ${len} — cores diferentes`,MIXED_SCORE[len]);
+
+                        if(
+                            new Set(
+                                arr.map(c=>c.color)
+                            ).size>=2
+                        ){
+
+                            add(
+                                arr,
+                                `Sequência ${len} — cores diferentes`,
+                                MIXED_SCORE[len]
+                            );
+
+                        }
+
                         return;
                     }
-                    for(const c of opts[i])build(i+1,[...arr,c]);
+
+
+                    for(const c of opts[i]){
+
+                        build(
+                            i+1,
+                            [...arr,c]
+                        );
+
+                    }
+
                 };
+
                 build(0,[]);
+
             }
+
         }
+
     }
+
     return out;
 }
 
+
+/*
+=========================================================
+MELHOR CONJUNTO DE COMBINAÇÕES
+=========================================================
+*/
+
 function bestSet(cards){
+
     const combos=combinations(cards);
-    let best={score:0,chosen:[],used:0};
-    function dfs(start,used,chosen,score){
-        if(score>best.score || (score===best.score&&used>best.used))
-            best={score,chosen:[...chosen],used};
-        for(let i=start;i<combos.length;i++){
-            const c=combos[i];
-            if(c.cards.some(x=>usedIds.has(x)))continue;
-            c.cards.forEach(x=>usedIds.add(x));
-            dfs(i+1,used+c.cards.length,[...chosen,c],score+c.score);
-            c.cards.forEach(x=>usedIds.delete(x));
+
+    let best={
+        score:0,
+        chosen:[],
+        used:0
+    };
+
+
+    function dfs(
+        start,
+        used,
+        chosen,
+        score
+    ){
+
+        if(
+            score>best.score ||
+            (
+                score===best.score &&
+                used>best.used
+            )
+        ){
+
+            best={
+                score:score,
+                chosen:[...chosen],
+                used:used
+            };
+
         }
+
+
+        for(
+            let i=start;
+            i<combos.length;
+            i++
+        ){
+
+            const c=combos[i];
+
+            if(
+                c.cards.some(
+                    x=>usedIds.has(x)
+                )
+            ){
+
+                continue;
+
+            }
+
+
+            c.cards.forEach(
+                x=>usedIds.add(x)
+            );
+
+
+            dfs(
+                i+1,
+                used+c.cards.length,
+                [...chosen,c],
+                score+c.score
+            );
+
+
+            c.cards.forEach(
+                x=>usedIds.delete(x)
+            );
+
+        }
+
     }
+
+
     const usedIds=new Set();
-    dfs(0,0,[],0);
+
+    dfs(
+        0,
+        0,
+        [],
+        0
+    );
+
     return best;
 }
 
+
 /*
- Mede o potencial REAL da mão:
- - sequência da mesma cor vale mais;
- - quanto menos cartas faltam, maior o peso;
- - uma carta que serve para mais de uma sequência é mais valiosa;
- - cartas já vistas são excluídas da probabilidade;
- - não assume que a próxima carta desejada vai necessariamente sair.
+=========================================================
+POTENCIAL DE SEQUÊNCIA DA MESMA COR
+=========================================================
 */
-function sequencePotential(base, card){
-    // Mede quantos caminhos de sequência da MESMA COR a carta sustenta.
-    // Sequências longas recebem prioridade desproporcional porque podem
-    // resultar nos 100 pontos informados para 7-8-9 da mesma cor.
-    let score = 0;
-    let paths = [];
-    for(const color of ["red","blue","yellow"]){
-        if(card.color !== color) continue;
-        const have = new Set(base.filter(x=>x.color===color).map(x=>x.number));
+
+function sequencePotential(base,card){
+
+    let score=0;
+    let paths=[];
+
+
+    for(
+        const color of
+        ["red","blue","yellow"]
+    ){
+
+        if(card.color!==color)
+            continue;
+
+
+        const have=new Set(
+            base
+            .filter(
+                x=>x.color===color
+            )
+            .map(
+                x=>x.number
+            )
+        );
+
+
         have.add(card.number);
 
+
         for(let len=3;len<=8;len++){
-            const points = SAME_COLOR_SCORE[len];
-            for(let start=1;start+len-1<=8;start++){
-                const range=Array.from({length:len},(_,i)=>start+i);
-                if(!range.includes(card.number)) continue;
 
-                const missing=range.filter(n=>!have.has(n));
-                const present=range.length-missing.length;
+            const points=
+                SAME_COLOR_SCORE[len];
 
-                // Não basta estar perto: a carta precisa sustentar uma
-                // estrutura real. Quanto mais cartas da sequência já existem,
-                // maior o valor.
-                if(present>=2 || (present===1 && missing.length<=2)){
-                    let weight = points;
-                    if(len>=7) weight *= 2.8;
-                    else if(len>=6) weight *= 2.2;
-                    else if(len>=5) weight *= 1.7;
-                    else if(len>=4) weight *= 1.35;
 
-                    if(missing.length===0) weight *= 20;
-                    else if(missing.length===1) weight *= 7;
-                    else if(missing.length===2) weight *= 2.5;
-                    else weight *= 0.7;
+            for(
+                let start=1;
+                start+len-1<=8;
+                start++
+            ){
 
-                    score += weight;
-                    paths.push(`${range.join("-")} ${COLOR_NAMES[color]} (${missing.length} falta${missing.length===1?"":"m"})`);
+                const range=
+                    Array.from(
+                        {length:len},
+                        (_,i)=>start+i
+                    );
+
+
+                if(
+                    !range.includes(
+                        card.number
+                    )
+                )
+                    continue;
+
+
+                const missing=
+                    range.filter(
+                        n=>!have.has(n)
+                    );
+
+
+                const present=
+                    range.length-
+                    missing.length;
+
+
+                /*
+                Estrutura mínima real.
+
+                Não vamos considerar qualquer carta
+                aleatória como grande potencial.
+                */
+
+                if(
+                    present>=2 ||
+                    (
+                        present===1 &&
+                        missing.length<=2
+                    )
+                ){
+
+                    let weight=points;
+
+
+                    /*
+                    SEQUÊNCIAS LONGAS
+                    recebem prioridade muito maior.
+                    */
+
+                    if(len>=7)
+                        weight*=2.8;
+
+                    else if(len>=6)
+                        weight*=2.2;
+
+                    else if(len>=5)
+                        weight*=1.7;
+
+                    else if(len>=4)
+                        weight*=1.35;
+
+
+                    /*
+                    Quanto menos cartas faltam,
+                    maior o valor.
+                    */
+
+                    if(missing.length===0)
+                        weight*=20;
+
+                    else if(missing.length===1)
+                        weight*=7;
+
+                    else if(missing.length===2)
+                        weight*=2.5;
+
+                    else
+                        weight*=0.7;
+
+
+                    score+=weight;
+
+
+                    paths.push(
+                        `${range.join("-")} `+
+                        `${COLOR_NAMES[color]} `+
+                        `(${missing.length} falta`+
+                        `${missing.length===1?"":"m"})`
+                    );
+
                 }
+
             }
+
         }
+
     }
-    return {score,paths:[...new Set(paths)]};
+
+
+    return {
+        score:score,
+        paths:[...new Set(paths)]
+    };
+
 }
+
+
+/*
+=========================================================
+CARTAS-ALVO
+=========================================================
+*/
 
 function targetAnalysis(base){
+
     const avail=available();
+
     const targets=[];
 
+
     for(const c of avail){
-        const after=[...base,{...c,id:"temp"}];
+
+        const after=[
+            ...base,
+            {...c,id:"temp"}
+        ];
+
+
         const now=bestSet(after);
+
         let value=0;
+
         let reasons=[];
 
-        // Combinação que a carta fecha imediatamente.
+
+        /*
+        Se a carta fecha imediatamente
+        uma combinação, valor alto.
+        */
+
         if(now.score>0){
-            value += now.score * 25;
-            reasons.push("completa combinação");
+
+            value+=now.score*25;
+
+            reasons.push(
+                "completa combinação"
+            );
+
         }
 
-        const pot=sequencePotential(base,c);
-        value += pot.score;
-        reasons.push(...pot.paths.slice(0,4));
 
-        // Trinca potencial.
-        const sameN=base.filter(x=>x.number===c.number);
+        /*
+        Potencial de sequência da mesma cor.
+        */
+
+        const pot=
+            sequencePotential(
+                base,
+                c
+            );
+
+
+        value+=pot.score;
+
+        reasons.push(
+            ...pot.paths.slice(0,4)
+        );
+
+
+        /*
+        Trinca potencial.
+        */
+
+        const sameN=
+            base.filter(
+                x=>x.number===c.number
+            );
+
+
         if(sameN.length===2){
-            value += TRIPLE_SCORE[c.number]*8;
-            reasons.push("fecha trinca");
+
+            value+=
+                TRIPLE_SCORE[c.number]*8;
+
+            reasons.push(
+                "fecha trinca"
+            );
+
         }
 
-        targets.push({card:c,value,reasons:[...new Set(reasons)]});
+
+        targets.push({
+            card:c,
+            value:value,
+            reasons:[
+                ...new Set(reasons)
+            ]
+        });
+
     }
 
-    return targets.sort((a,b)=>b.value-a.value);
+
+    return targets.sort(
+        (a,b)=>b.value-a.value
+    );
+
 }
 
-function cardStrategicValue(card, base){
-    // Valor intrínseco da carta mesmo antes de receber a próxima carta.
-    // Isso impede que um 6/7/8 que seja âncora de sequência seja tratado
-    // como carta isolada simplesmente por não haver combinação pronta.
-    const p=sequencePotential(base,card);
+
+/*
+=========================================================
+VALOR ESTRATÉGICO DA CARTA
+=========================================================
+*/
+
+function cardStrategicValue(
+    card,
+    base
+){
+
+    const p=
+        sequencePotential(
+            base,
+            card
+        );
+
+
     let value=p.score;
 
-    // Cartas centrais (4,5,6,7) têm mais possibilidades de sequência
-    // do que extremidades, mas o valor principal continua sendo a cor.
-    const central={3:1.05,4:1.15,5:1.25,6:1.35,7:1.35,8:1.15};
-    value*=central[card.number]||1;
-
-    return value;
-}
-
-function discardAnalysis(){
-    const analyses=hand.map(card=>{
-        const remaining=hand.filter(x=>x!==card);
-
-        const before=bestSet(hand).score;
-        const after=bestSet(remaining).score;
-
-        // Potencial da mão se esta carta permanecer como âncora.
-        const keepValue=cardStrategicValue(card,remaining);
-
-        // Quantos caminhos de mesma cor existem envolvendo a carta.
-        const anchor=sequencePotential(remaining,card);
-
-        // Cartas-alvo depois do descarte.
-        const targets=targetAnalysis(remaining);
-        const future=targets.slice(0,8).reduce((s,x)=>s+x.value,0);
-
-        // Se a carta participa de uma sequência monocromática já existente,
-        // removê-la é extremamente caro.
-        let structuralDamage=0;
-        for(const combo of combinations(hand)){
-            const sameColor =
-                combo.cards.length>=3 &&
-                combo.cards.every(x=>x.color===card.color) &&
-                combo.type.includes("Sequência");
-
-            if(sameColor && combo.cards.includes(card)){
-                structuralDamage += combo.score * 30;
-            }
-        }
-
-        // Penalização extra para âncoras que podem entrar em sequências longas.
-        let longSequencePenalty=0;
-        for(const p of anchor.paths){
-            const m=p.match(/^([0-9-]+).*?\((\d+) falta/);
-            if(m){
-                const len=m[1].split("-").length;
-                const missing=Number(m[2]);
-                if(len>=7) longSequencePenalty += (8-missing)*120;
-                else if(len>=6) longSequencePenalty += (8-missing)*70;
-                else if(len>=5) longSequencePenalty += (8-missing)*35;
-            }
-        }
-
-        // Olha também para o melhor alvo e para a perda de estrutura.
-        // Quanto MAIOR o rank, mais desejável é manter a carta.
-        const rank =
-            after*20 +
-            future +
-            keepValue +
-            longSequencePenalty -
-            structuralDamage;
-
-        return {
-            card,remaining,baseScore:after,future,
-            damage:structuralDamage,
-            anchor:anchor.paths,
-            rank
-        };
-    }).sort((a,b)=>b.rank-a.rank);
-
-    // O melhor descarte é a carta de MENOR valor de permanência.
-    // Recalcula de forma explícita para evitar o bug antigo, onde rank maior
-    // acidentalmente virava "melhor descarte".
-    return analyses.sort((a,b)=>a.rank-b.rank);
-}
-
-function strategic(){
-    if(hand.length!==5)return null;
-
-    const immediate=bestSet(hand);
-    const discards=discardAnalysis();
-    const bestDiscard=discards[0];
 
     /*
-     Se há uma combinação de pontuação alta, jogar é prioridade.
-     Sequências monocromáticas longas têm prioridade máxima.
-     Para descarte, a carta com menor valor de permanência vence.
+    Cartas centrais possuem mais
+    possibilidades de sequência.
+
+    Mas isso é apenas um bônus.
+    A cor continua sendo mais importante.
     */
+
+    const central={
+        3:1.05,
+        4:1.15,
+        5:1.25,
+        6:1.35,
+        7:1.35,
+        8:1.15
+    };
+
+
+    value*=central[card.number]||1;
+
+
+    return value;
+
+}
+
+
+/*
+=========================================================
+ANÁLISE DO DESCARTE
+=========================================================
+
+REGRA PRINCIPAL:
+
+Quanto MAIOR o rank,
+mais queremos MANTER a carta.
+
+O descarte será a carta com MENOR rank.
+
+O valor numérico da carta também entra:
+
+1 = menor custo de descarte
+8 = maior custo de descarte
+
+Mas uma âncora de sequência pode superar
+essa diferença.
+*/
+
+function discardAnalysis(){
+
+    const analyses=
+        hand.map(card=>{
+
+            const remaining=
+                hand.filter(
+                    x=>x!==card
+                );
+
+
+            const after=
+                bestSet(
+                    remaining
+                ).score;
+
+
+            /*
+            Potencial da carta caso permaneça.
+            */
+
+            const keepValue=
+                cardStrategicValue(
+                    card,
+                    remaining
+                );
+
+
+            /*
+            Caminhos de sequência
+            da mesma cor.
+            */
+
+            const anchor=
+                sequencePotential(
+                    remaining,
+                    card
+                );
+
+
+            /*
+            Cartas-alvo depois do descarte.
+            */
+
+            const targets=
+                targetAnalysis(
+                    remaining
+                );
+
+
+            const future=
+                targets
+                .slice(0,8)
+                .reduce(
+                    (s,x)=>s+x.value,
+                    0
+                );
+
+
+            /*
+            Dano estrutural.
+
+            Se remover a carta destrói uma
+            sequência monocromática já formada,
+            o custo é enorme.
+            */
+
+            let structuralDamage=0;
+
+
+            for(
+                const combo of
+                combinations(hand)
+            ){
+
+                const sameColor=
+                    combo.cards.length>=3 &&
+                    combo.cards.every(
+                        x=>x.color===card.color
+                    ) &&
+                    combo.type.includes(
+                        "Sequência"
+                    );
+
+
+                if(
+                    sameColor &&
+                    combo.cards.includes(card)
+                ){
+
+                    structuralDamage+=
+                        combo.score*30;
+
+                }
+
+            }
+
+
+            /*
+            Penalização adicional para
+            âncoras de sequências longas.
+            */
+
+            let longSequencePenalty=0;
+
+
+            for(
+                const p of anchor.paths
+            ){
+
+                const m=
+                    p.match(
+                        /^([0-9-]+).*?\((\d+) falta/
+                    );
+
+
+                if(!m)
+                    continue;
+
+
+                const len=
+                    m[1]
+                    .split("-")
+                    .length;
+
+
+                const missing=
+                    Number(m[2]);
+
+
+                if(len>=7){
+
+                    longSequencePenalty+=
+                        (8-missing)*120;
+
+                }
+
+                else if(len>=6){
+
+                    longSequencePenalty+=
+                        (8-missing)*70;
+
+                }
+
+                else if(len>=5){
+
+                    longSequencePenalty+=
+                        (8-missing)*35;
+
+                }
+
+            }
+
+
+            /*
+            VALOR DA CARTA.
+
+            Isso é importante:
+
+            1 = 40
+            2 = 80
+            3 = 120
+            ...
+            8 = 320
+
+            Portanto, se duas cartas são
+            parecidas estrategicamente,
+            o 1 será preferido para descarte.
+
+            O peso é propositalmente menor
+            que o peso de uma sequência forte.
+            */
+
+            const faceValue=
+                card.number*40;
+
+
+            /*
+            RANK DE PERMANÊNCIA.
+
+            Quanto maior, mais importante
+            é manter a carta.
+            */
+
+            const rank=
+
+                after*20 +
+
+                future +
+
+                keepValue +
+
+                longSequencePenalty +
+
+                faceValue -
+
+                structuralDamage;
+
+
+            return {
+
+                card:card,
+
+                remaining:remaining,
+
+                baseScore:after,
+
+                future:future,
+
+                damage:structuralDamage,
+
+                anchor:anchor.paths,
+
+                rank:rank
+
+            };
+
+        });
+
+
+    /*
+    MENOR RANK = MELHOR DESCARTE
+    */
+
+    return analyses.sort(
+        (a,b)=>a.rank-b.rank
+    );
+
+}
+
+
+/*
+=========================================================
+DECISÃO PRINCIPAL
+=========================================================
+*/
+
+function strategic(){
+
+    if(hand.length!==5)
+        return null;
+
+
+    const immediate=
+        bestSet(hand);
+
+
+    const discards=
+        discardAnalysis();
+
+
+    const bestDiscard=
+        discards[0];
+
+
+    /*
+    Maior sequência monocromática
+    existente na mão.
+    */
+
     let monoBest=0;
-    combinations(hand).forEach(c=>{
-        const same=c.type.includes("— Vermelho")||c.type.includes("— Azul")||c.type.includes("— Amarelo");
-        if(same)monoBest=Math.max(monoBest,c.score);
-    });
+
+
+    combinations(hand).forEach(
+        c=>{
+
+            const same=
+                c.type.includes(
+                    "— Vermelho"
+                ) ||
+                c.type.includes(
+                    "— Azul"
+                ) ||
+                c.type.includes(
+                    "— Amarelo"
+                );
+
+
+            if(same){
+
+                monoBest=
+                    Math.max(
+                        monoBest,
+                        c.score
+                    );
+
+            }
+
+        }
+    );
+
+
+    /*
+    COMBINAÇÃO FORTE:
+
+    Se já temos uma sequência
+    monocromática de alto valor,
+    joga.
+    */
 
     if(immediate.score>0){
-        // Combinação de 100, 90, 80... deve ser fortemente priorizada.
-        if(monoBest>=80 || immediate.score>=80)
-            return {type:"play",combination:immediate,reason:"combinação monocromática de alto valor"};
 
-        // Para combinações pequenas, só segura se houver uma estrutura futura
-        // claramente melhor do que o ganho imediato.
-        const future=targetAnalysis(hand).slice(0,6).reduce((s,x)=>s+x.value,0);
-        const playValue=immediate.score*20;
-        if(future > playValue*1.35)
-            return {type:"hold",combination:immediate,discard:bestDiscard,future,playValue};
+        if(
+            monoBest>=80 ||
+            immediate.score>=80
+        ){
 
-        return {type:"play",combination:immediate,reason:"melhor retorno seguro"};
+            return {
+
+                type:"play",
+
+                combination:immediate,
+
+                reason:
+                "combinação monocromática de alto valor"
+
+            };
+
+        }
+
+
+        /*
+        Para combinações pequenas,
+        comparamos o ganho atual com
+        o potencial futuro.
+        */
+
+        const future=
+            targetAnalysis(hand)
+            .slice(0,6)
+            .reduce(
+                (s,x)=>s+x.value,
+                0
+            );
+
+
+        const playValue=
+            immediate.score*20;
+
+
+        if(
+            future >
+            playValue*1.35
+        ){
+
+            return {
+
+                type:"hold",
+
+                combination:immediate,
+
+                discard:bestDiscard,
+
+                future:future,
+
+                playValue:playValue
+
+            };
+
+        }
+
+
+        return {
+
+            type:"play",
+
+            combination:immediate,
+
+            reason:
+            "melhor retorno seguro"
+
+        };
+
     }
 
-    return {type:"discard",discard:bestDiscard};
+
+    /*
+    Nenhuma combinação:
+    descartar a carta de menor
+    custo estratégico.
+    */
+
+    return {
+
+        type:"discard",
+
+        discard:bestDiscard
+
+    };
+
 }
+
+
+/*
+=========================================================
+ADICIONAR CARTA
+=========================================================
+*/
 
 function addCard(){
-    if(gameFinished)return;
-    if(hand.length>=5){alert("Sua mão já possui 5 cartas.");return}
-    const n=Number(document.getElementById("number").value);
-    const c=document.getElementById("color").value;
-    if(hand.some(x=>x.number===n&&x.color===c)){alert("Essa carta já está na sua mão.");return}
-    if(seen(n,c)){alert("Essa carta já foi registrada.");return}
-    const card={id:crypto.randomUUID(),number:n,color:c};
-    hand.push(card);register(card);
-    history.push({type:"receive",text:`Recebida ${COLORS[c]} ${n}`});
+
+    if(gameFinished)
+        return;
+
+
+    if(hand.length>=5){
+
+        alert(
+            "Sua mão já possui 5 cartas."
+        );
+
+        return;
+
+    }
+
+
+    const n=
+        Number(
+            document.getElementById(
+                "number"
+            ).value
+        );
+
+
+    const c=
+        document.getElementById(
+            "color"
+        ).value;
+
+
+    if(
+        hand.some(
+            x=>
+            x.number===n &&
+            x.color===c
+        )
+    ){
+
+        alert(
+            "Essa carta já está na sua mão."
+        );
+
+        return;
+
+    }
+
+
+    if(seen(n,c)){
+
+        alert(
+            "Essa carta já foi registrada."
+        );
+
+        return;
+
+    }
+
+
+    const card={
+
+        id:crypto.randomUUID(),
+
+        number:n,
+
+        color:c
+
+    };
+
+
+    hand.push(card);
+
+    register(card);
+
+
+    history.push({
+
+        type:"receive",
+
+        text:
+        `Recebida ${COLORS[c]} ${n}`
+
+    });
+
+
     render();
+
 }
+
+
+/*
+=========================================================
+ADICIONAR POR TEXTO
+=========================================================
+*/
 
 function quickAdd(){
-    const v=document.getElementById("quickInput").value.trim().toLowerCase();
-    const m=v.match(/^([1-8])\s+(vermelho|vermelha|red|azul|blue|amarelo|amarela|yellow)$/);
-    if(!m){alert('Exemplo: "5 amarelo"');return}
-    const map={vermelho:"red",vermelha:"red",red:"red",azul:"blue",blue:"blue",amarelo:"yellow",amarela:"yellow",yellow:"yellow"};
-    document.getElementById("number").value=m[1];
-    document.getElementById("color").value=map[m[2]];
-    document.getElementById("quickInput").value="";
+
+    const v=
+        document
+        .getElementById(
+            "quickInput"
+        )
+        .value
+        .trim()
+        .toLowerCase();
+
+
+    const m=
+        v.match(
+            /^([1-8])\s+(vermelho|vermelha|red|azul|blue|amarelo|amarela|yellow)$/
+        );
+
+
+    if(!m){
+
+        alert(
+            'Exemplo: "5 amarelo"'
+        );
+
+        return;
+
+    }
+
+
+    const map={
+
+        vermelho:"red",
+        vermelha:"red",
+        red:"red",
+
+        azul:"blue",
+        blue:"blue",
+
+        amarelo:"yellow",
+        amarela:"yellow",
+        yellow:"yellow"
+
+    };
+
+
+    document.getElementById(
+        "number"
+    ).value=m[1];
+
+
+    document.getElementById(
+        "color"
+    ).value=map[m[2]];
+
+
+    document.getElementById(
+        "quickInput"
+    ).value="";
+
+
     addCard();
+
 }
+
+
+/*
+=========================================================
+JOGAR COMBINAÇÃO
+=========================================================
+*/
 
 function playCombination(){
-    const a=strategic();if(!a||a.type!=="play")return;
+
+    const a=strategic();
+
+
+    if(
+        !a ||
+        a.type!=="play"
+    )
+        return;
+
+
     const ids=new Set();
-    a.combination.chosen.forEach(c=>c.cards.forEach(x=>ids.add(x.id)));
-    hand=hand.filter(x=>!ids.has(x.id));
-    totalScore+=a.combination.score;
-    history.push({type:"play",text:`🏆 Jogou ${a.combination.chosen.map(x=>x.type).join(" + ")} — +${a.combination.score} pontos`});
+
+
+    a.combination.chosen.forEach(
+        x=>
+        x.cards.forEach(
+            c=>ids.add(c.id)
+        )
+    );
+
+
+    hand=
+        hand.filter(
+            x=>!ids.has(x.id)
+        );
+
+
+    totalScore+=
+        a.combination.score;
+
+
+    history.push({
+
+        type:"play",
+
+        text:
+        `🏆 Jogou ${
+            a.combination.chosen
+            .map(x=>x.type)
+            .join(" + ")
+        } — +${
+            a.combination.score
+        } pontos`
+
+    });
+
+
     render();
+
 }
+
+
+/*
+=========================================================
+DESCARTAR
+=========================================================
+*/
 
 function performDiscard(){
-    const a=strategic();if(!a||!a.discard)return;
-    const card=a.discard.card;
-    hand=hand.filter(x=>x!==card);
-    discardedCards.push({number:card.number,color:card.color});
-    history.push({type:"discard",text:`🗑️ Descartou ${COLORS[card.color]} ${card.number}`});
+
+    const a=strategic();
+
+
+    if(
+        !a ||
+        !a.discard
+    )
+        return;
+
+
+    const card=
+        a.discard.card;
+
+
+    hand=
+        hand.filter(
+            x=>x!==card
+        );
+
+
+    discardedCards.push({
+
+        number:card.number,
+
+        color:card.color
+
+    });
+
+
+    history.push({
+
+        type:"discard",
+
+        text:
+        `🗑️ Descartou ${
+            COLORS[card.color]
+        } ${card.number}`
+
+    });
+
+
     render();
+
 }
+
+
+/*
+=========================================================
+RECEBER PRÓXIMA CARTA
+=========================================================
+*/
 
 function receiveCard(){
-    if(hand.length!==4){alert("Primeiro faça o descarte para ficar com 4 cartas.");return}
-    const n=Number(document.getElementById("drawNumber").value);
-    const c=document.getElementById("drawColor").value;
-    if(seen(n,c)){alert("Essa carta já foi registrada como vista.");return}
-    const card={id:crypto.randomUUID(),number:n,color:c};
-    hand.push(card);register(card);round++;
-    history.push({type:"draw",text:`🃏 Recebeu ${COLORS[c]} ${n}`});
-    if(seenCards.length>=24)gameFinished=true;
+
+    if(hand.length!==4){
+
+        alert(
+            "Primeiro faça o descarte para ficar com 4 cartas."
+        );
+
+        return;
+
+    }
+
+
+    const n=
+        Number(
+            document.getElementById(
+                "drawNumber"
+            ).value
+        );
+
+
+    const c=
+        document.getElementById(
+            "drawColor"
+        ).value;
+
+
+    if(seen(n,c)){
+
+        alert(
+            "Essa carta já foi registrada como vista."
+        );
+
+        return;
+
+    }
+
+
+    const card={
+
+        id:crypto.randomUUID(),
+
+        number:n,
+
+        color:c
+
+    };
+
+
+    hand.push(card);
+
+    register(card);
+
+    round++;
+
+
+    history.push({
+
+        type:"draw",
+
+        text:
+        `🃏 Recebeu ${COLORS[c]} ${n}`
+
+    });
+
+
+    if(
+        seenCards.length>=24
+    ){
+
+        gameFinished=true;
+
+    }
+
+
     render();
+
 }
+
+
+/*
+=========================================================
+INTERFACE — DECISÃO
+=========================================================
+*/
 
 function renderAction(){
-    const box=document.getElementById("action");
-    const draw=document.getElementById("drawPanel");
+
+    const box=
+        document.getElementById(
+            "action"
+        );
+
+
+    const draw=
+        document.getElementById(
+            "drawPanel"
+        );
+
 
     if(gameFinished){
+
         box.className="action";
-        box.innerHTML=`<div class="action-title">🏆 PARTIDA FINALIZADA</div><div style="font-size:22px;margin-top:10px">Pontuação: <strong>${totalScore}</strong></div>`;
-        draw.classList.add("hidden");return;
+
+
+        box.innerHTML=`
+
+        <div class="action-title">
+            🏆 PARTIDA FINALIZADA
+        </div>
+
+        <div
+        style="font-size:22px;margin-top:10px">
+
+            Pontuação:
+            <strong>
+                ${totalScore}
+            </strong>
+
+        </div>
+
+        `;
+
+
+        draw.classList.add(
+            "hidden"
+        );
+
+        return;
+
     }
+
 
     if(hand.length<5){
-        box.className="action warning";
-        box.innerHTML=`<div class="action-title">Aguardando ${5-hand.length} carta(s)</div><div class="muted">Informe as 5 cartas da mão.</div>`;
-        draw.classList.add("hidden");return;
+
+        box.className=
+            "action warning";
+
+
+        box.innerHTML=`
+
+        <div class="action-title">
+            Aguardando ${
+                5-hand.length
+            } carta(s)
+        </div>
+
+        <div class="muted">
+            Informe as 5 cartas da mão.
+        </div>
+
+        `;
+
+
+        draw.classList.add(
+            "hidden"
+        );
+
+        return;
+
     }
 
+
     const a=strategic();
+
+
+    /*
+    JOGAR
+    */
+
     if(a.type==="play"){
+
         box.className="action";
+
+
         box.innerHTML=`
-        <div class="action-title">🏆 JOGAR</div>
-        <div style="font-size:24px;margin-top:8px">+${a.combination.score} pontos</div>
-        <div class="keep">${a.combination.chosen.map(combo=>`
-        <div class="result"><strong>${combo.type}</strong><span class="tag">+${combo.score}</span><div style="margin-top:8px">
-        ${combo.cards.map(c=>`<span class="keep-card ${c.color}">${COLORS[c.color]} ${c.number}</span>`).join("")}
-        </div></div>`).join("")}</div>
-        <div class="strategy">🧠 ${a.reason}</div>
-        <button class="btn-green big-button" onclick="playCombination()">🏆 JOGAR</button>`;
-        draw.classList.add("hidden");return;
+
+        <div class="action-title">
+            🏆 JOGAR
+        </div>
+
+        <div
+        style="font-size:24px;margin-top:8px">
+
+            +${a.combination.score}
+            pontos
+
+        </div>
+
+
+        <div class="keep">
+
+        ${a.combination.chosen.map(
+            combo=>`
+
+            <div class="result">
+
+                <strong>
+                    ${combo.type}
+                </strong>
+
+                <span class="tag">
+                    +${combo.score}
+                </span>
+
+
+                <div
+                style="margin-top:8px">
+
+                ${
+                    combo.cards.map(
+                        c=>`
+
+                        <span
+                        class="keep-card ${c.color}">
+
+                            ${COLORS[c.color]}
+                            ${c.number}
+
+                        </span>
+
+                        `
+                    ).join("")
+                }
+
+                </div>
+
+            </div>
+
+            `
+        ).join("")}
+
+        </div>
+
+
+        <div class="strategy">
+
+            🧠 ${a.reason}
+
+        </div>
+
+
+        <button
+        class="btn-green big-button"
+        onclick="playCombination()">
+
+            🏆 JOGAR
+
+        </button>
+
+        `;
+
+
+        draw.classList.add(
+            "hidden"
+        );
+
+        return;
+
     }
+
+
+    /*
+    SEGURAR
+    */
 
     if(a.type==="hold"){
+
         const d=a.discard;
-        box.className="action warning";
+
+
+        box.className=
+            "action warning";
+
+
         box.innerHTML=`
-        <div class="action-title">🧠 SEGURAR E MELHORAR</div>
-        <div style="margin-top:10px">Existe uma combinação de <strong>${a.combination.score}</strong>, mas há potencial maior mantendo a estrutura.</div>
-        <div class="strategy">Não descarte âncoras de sequências da mesma cor, especialmente as que podem participar de sequências longas. A menor perda calculada é <strong>${COLORS[d.card.color]} ${d.card.number}</strong>.</div>
-        <div class="strategy">🎯 Alvo principal: ${renderTopTargets(hand,3)}</div>
-        <button class="btn-yellow big-button" onclick="holdCards()">🧠 SEGURAR</button>`;
-        draw.classList.add("hidden");return;
+
+        <div class="action-title">
+
+            🧠 SEGURAR E MELHORAR
+
+        </div>
+
+
+        <div
+        style="margin-top:10px">
+
+            Existe uma combinação de
+            <strong>
+                ${a.combination.score}
+            </strong>,
+
+            mas há potencial maior
+            mantendo a estrutura.
+
+        </div>
+
+
+        <div class="strategy">
+
+            Não descarte âncoras de
+            sequências da mesma cor.
+
+            Especialmente as que podem
+            participar de sequências longas.
+
+            <br><br>
+
+            Se for necessário descartar:
+
+            <strong>
+                ${COLORS[d.card.color]}
+                ${d.card.number}
+            </strong>
+
+        </div>
+
+
+        <div class="strategy">
+
+            🎯 Alvo principal:
+
+            ${renderTopTargets(hand,3)}
+
+        </div>
+
+
+        <button
+        class="btn-yellow big-button"
+        onclick="holdCards()">
+
+            🧠 SEGURAR
+
+        </button>
+
+        `;
+
+
+        draw.classList.add(
+            "hidden"
+        );
+
+        return;
+
     }
+
+
+    /*
+    DESCARTE
+    */
 
     const d=a.discard;
-    box.className="action warning";
+
+
+    box.className=
+        "action warning";
+
+
     box.innerHTML=`
-    <div class="action-title">🗑️ MELHOR DESCARTE</div>
-    <div style="font-size:30px;margin-top:10px">${COLORS[d.card.color]} ${d.card.number}</div>
-    <div class="keep"><strong>Manter:</strong><br>${d.remaining.map(c=>`<span class="keep-card ${c.color}">${COLORS[c.color]} ${c.number}</span>`).join("")}</div>
-    <div class="strategy">🎯 <strong>Cartas-alvo:</strong><br>${renderTopTargets(d.remaining,4)}</div>
-    <button class="btn-red big-button" onclick="performDiscard()">🗑️ DESCARTAR ${COLORS[d.card.color]} ${d.card.number}</button>`;
-    draw.classList.remove("hidden");
 
-    const t=targetAnalysis(d.remaining)[0];
-    if(t){document.getElementById("drawNumber").value=t.card.number;document.getElementById("drawColor").value=t.card.color}
+    <div class="action-title">
+
+        🗑️ MELHOR DESCARTE
+
+    </div>
+
+
+    <div
+    style="font-size:30px;margin-top:10px">
+
+        ${COLORS[d.card.color]}
+        ${d.card.number}
+
+    </div>
+
+
+    <div class="keep">
+
+        <strong>
+            Manter:
+        </strong>
+
+        <br>
+
+        ${
+            d.remaining.map(
+                c=>`
+
+                <span
+                class="keep-card ${c.color}">
+
+                    ${COLORS[c.color]}
+                    ${c.number}
+
+                </span>
+
+                `
+            ).join("")
+        }
+
+    </div>
+
+
+    <div class="strategy">
+
+        🎯
+        <strong>
+            Cartas-alvo:
+        </strong>
+
+        <br>
+
+        ${renderTopTargets(
+            d.remaining,
+            4
+        )}
+
+    </div>
+
+
+    <button
+    class="btn-red big-button"
+    onclick="performDiscard()">
+
+        🗑️ DESCARTAR
+        ${COLORS[d.card.color]}
+        ${d.card.number}
+
+    </button>
+
+    `;
+
+
+    draw.classList.remove(
+        "hidden"
+    );
+
+
+    /*
+    Seleciona automaticamente
+    a melhor carta-alvo.
+    */
+
+    const t=
+        targetAnalysis(
+            d.remaining
+        )[0];
+
+
+    if(t){
+
+        document.getElementById(
+            "drawNumber"
+        ).value=
+            t.card.number;
+
+
+        document.getElementById(
+            "drawColor"
+        ).value=
+            t.card.color;
+
+    }
+
 }
 
-function renderTopTargets(base,n){
-    const t=targetAnalysis(base).slice(0,n);
-    if(!t.length)return "Nenhuma carta disponível.";
-    return t.map(x=>`<span class="keep-card ${x.card.color}">${COLORS[x.card.color]} ${x.card.number}</span>`).join("");
+
+/*
+=========================================================
+TOP TARGETS
+=========================================================
+*/
+
+function renderTopTargets(
+    base,
+    n
+){
+
+    const t=
+        targetAnalysis(
+            base
+        ).slice(0,n);
+
+
+    if(!t.length)
+        return "Nenhuma carta disponível.";
+
+
+    return t.map(
+        x=>`
+
+        <span
+        class="keep-card ${x.card.color}">
+
+            ${COLORS[x.card.color]}
+            ${x.card.number}
+
+        </span>
+
+        `
+    ).join("");
+
 }
+
+
+/*
+=========================================================
+RESULTADO
+=========================================================
+*/
 
 function renderResult(){
-    const r=hand.length===5?bestSet(hand):{score:0,chosen:[],used:0};
-    document.getElementById("score").textContent=r.score;
-    document.getElementById("comboCount").textContent=r.chosen.length;
-    document.getElementById("usedCount").textContent=r.used;
-    document.getElementById("summary").innerHTML=r.score?`<span class="good">Melhor conjunto de combinações encontrado.</span>`:`<span class="warning">Nenhuma combinação completa.</span>`;
-    const box=document.getElementById("results");box.innerHTML="";
-    if(!r.chosen.length){box.innerHTML='<div class="empty">Nenhuma combinação.</div>';return}
-    r.chosen.forEach((c,i)=>{
-        const d=document.createElement("div");d.className="result";
-        d.innerHTML=`<div class="result-title">${i+1}. ${c.type}<span class="tag">+${c.score}</span></div>
-        ${c.cards.map(x=>`<span class="mini-card ${x.color}">${COLORS[x.color]} ${x.number}</span>`).join("")}`;
-        box.appendChild(d);
-    });
+
+    const r=
+        hand.length===5
+        ?
+        bestSet(hand)
+        :
+        {
+            score:0,
+            chosen:[],
+            used:0
+        };
+
+
+    document.getElementById(
+        "score"
+    ).textContent=
+        r.score;
+
+
+    document.getElementById(
+        "comboCount"
+    ).textContent=
+        r.chosen.length;
+
+
+    document.getElementById(
+        "usedCount"
+    ).textContent=
+        r.used;
+
+
+    document.getElementById(
+        "summary"
+    ).innerHTML=
+
+        r.score
+
+        ?
+
+        `<span class="good">
+            Melhor conjunto de combinações encontrado.
+        </span>`
+
+        :
+
+        `<span class="warning">
+            Nenhuma combinação completa.
+        </span>`;
+
+
+    const box=
+        document.getElementById(
+            "results"
+        );
+
+
+    box.innerHTML="";
+
+
+    if(!r.chosen.length){
+
+        box.innerHTML=
+            '<div class="empty">Nenhuma combinação.</div>';
+
+        return;
+
+    }
+
+
+    r.chosen.forEach(
+        (c,i)=>{
+
+            const d=
+                document.createElement(
+                    "div"
+                );
+
+
+            d.className="result";
+
+
+            d.innerHTML=`
+
+            <div class="result-title">
+
+                ${i+1}.
+                ${c.type}
+
+                <span class="tag">
+                    +${c.score}
+                </span>
+
+            </div>
+
+
+            ${
+                c.cards.map(
+                    x=>`
+
+                    <span
+                    class="mini-card ${x.color}">
+
+                        ${COLORS[x.color]}
+                        ${x.number}
+
+                    </span>
+
+                    `
+                ).join("")
+            }
+
+            `;
+
+
+            box.appendChild(d);
+
+        }
+    );
+
 }
+
+
+/*
+=========================================================
+PLANO
+=========================================================
+*/
 
 function renderStrategy(){
-    const box=document.getElementById("strategy");
-    if(hand.length!==5){box.innerHTML='<div class="empty">Aguardando 5 cartas.</div>';document.getElementById("potentialScore").textContent=totalScore;return}
-    const a=strategic();
-    const targets=targetAnalysis(hand);
-    const p=targets.slice(0,5).reduce((s,x)=>s+x.value,0);
-    document.getElementById("potentialScore").textContent=Math.round(p/10)+totalScore;
 
-    if(a.type==="play")box.innerHTML=`<div class="strategy">🏆 <strong>JOGAR AGORA</strong><br><br>O ganho atual é forte o suficiente para não sacrificar pontuação certa por uma possibilidade futura.</div>`;
-    else if(a.type==="hold")box.innerHTML=`<div class="strategy">🧠 <strong>SEGURAR</strong><br><br>A mão tem uma estrutura com caminhos melhores. Prioridade: <strong>sequências da mesma cor</strong>.</div>`;
-    else box.innerHTML=`<div class="strategy">🗑️ <strong>DESCARTAR A CARTA COM MENOR CUSTO ESTRATÉGICO</strong><br><br>O solver considera as sequências monocromáticas e as cartas necessárias para completá-las.</div>`;
+    const box=
+        document.getElementById(
+            "strategy"
+        );
+
+
+    if(hand.length!==5){
+
+        box.innerHTML=
+            '<div class="empty">Aguardando 5 cartas.</div>';
+
+
+        document.getElementById(
+            "potentialScore"
+        ).textContent=
+            totalScore;
+
+
+        return;
+
+    }
+
+
+    const a=strategic();
+
+
+    const targets=
+        targetAnalysis(
+            hand
+        );
+
+
+    const p=
+        targets
+        .slice(0,5)
+        .reduce(
+            (s,x)=>s+x.value,
+            0
+        );
+
+
+    document.getElementById(
+        "potentialScore"
+    ).textContent=
+        Math.round(p/10)+totalScore;
+
+
+    if(a.type==="play"){
+
+        box.innerHTML=`
+
+        <div class="strategy">
+
+            🏆
+            <strong>
+                JOGAR AGORA
+            </strong>
+
+            <br><br>
+
+            O ganho atual é forte o suficiente
+            para não sacrificar pontuação certa
+            por uma possibilidade futura.
+
+        </div>
+
+        `;
+
+    }
+
+    else if(a.type==="hold"){
+
+        box.innerHTML=`
+
+        <div class="strategy">
+
+            🧠
+            <strong>
+                SEGURAR
+            </strong>
+
+            <br><br>
+
+            A mão tem uma estrutura com
+            caminhos melhores.
+
+            <br><br>
+
+            Prioridade:
+
+            <strong>
+                sequências da mesma cor
+            </strong>
+
+        </div>
+
+        `;
+
+    }
+
+    else{
+
+        box.innerHTML=`
+
+        <div class="strategy">
+
+            🗑️
+            <strong>
+                DESCARTAR A CARTA
+                COM MENOR CUSTO ESTRATÉGICO
+            </strong>
+
+            <br><br>
+
+            O solver considera:
+
+            <br>
+            • valor da carta
+            <br>
+            • sequências da mesma cor
+            <br>
+            • sequências longas
+            <br>
+            • trincas
+            <br>
+            • cartas já vistas
+            <br>
+            • cartas necessárias para completar combinações
+
+        </div>
+
+        `;
+
+    }
+
 }
+
+
+/*
+=========================================================
+CARTAS-ALVO
+=========================================================
+*/
 
 function renderBuyList(){
-    const box=document.getElementById("buyList");
-    if(hand.length!==5){box.innerHTML='<div class="empty">Aguardando 5 cartas.</div>';return}
-    const t=targetAnalysis(hand).slice(0,10);box.innerHTML="";
-    t.forEach((x,i)=>{
-        const d=document.createElement("div");d.className="buy-item";
-        d.innerHTML=`<strong>#${i+1}</strong> ${COLORS[x.card.color]} ${x.card.number}<span class="tag">valor ${Math.round(x.value)}</span>
-        <div class="note">${x.reasons.slice(0,3).join(" • ")||"melhora a estrutura da mão"}</div>`;
-        box.appendChild(d);
-    });
+
+    const box=
+        document.getElementById(
+            "buyList"
+        );
+
+
+    if(hand.length!==5){
+
+        box.innerHTML=
+            '<div class="empty">Aguardando 5 cartas.</div>';
+
+        return;
+
+    }
+
+
+    const t=
+        targetAnalysis(hand)
+        .slice(0,10);
+
+
+    box.innerHTML="";
+
+
+    t.forEach(
+        (x,i)=>{
+
+            const d=
+                document.createElement(
+                    "div"
+                );
+
+
+            d.className=
+                "buy-item";
+
+
+            d.innerHTML=`
+
+            <strong>
+                #${i+1}
+            </strong>
+
+            ${COLORS[x.card.color]}
+            ${x.card.number}
+
+            <span class="tag">
+
+                valor
+                ${Math.round(x.value)}
+
+            </span>
+
+
+            <div class="note">
+
+                ${
+                    x.reasons
+                    .slice(0,3)
+                    .join(" • ")
+                    ||
+                    "melhora a estrutura da mão"
+                }
+
+            </div>
+
+            `;
+
+
+            box.appendChild(d);
+
+        }
+    );
+
 }
 
+
+/*
+=========================================================
+RENDER CARTAS
+=========================================================
+*/
+
 function renderCards(){
-    const box=document.getElementById("cards");box.innerHTML="";
-    if(!hand.length){box.innerHTML='<div class="empty">Nenhuma carta.</div>';return}
-    hand.forEach(c=>{const d=document.createElement("div");d.className=`card ${c.color}`;d.innerHTML=`${c.number}<small>${COLOR_NAMES[c.color]}</small>`;box.appendChild(d)});
-}
-function renderSeen(){
-    const box=document.getElementById("seenCards");box.innerHTML="";
-    if(!seenCards.length){box.innerHTML='<div class="empty">Nenhuma carta.</div>';return}
-    [...seenCards].sort((a,b)=>a.number-b.number||a.color.localeCompare(b.color)).forEach(c=>{
-        const s=document.createElement("span");s.className=`mini-card ${c.color}`;s.textContent=`${COLORS[c.color]} ${c.number}`;box.appendChild(s);
-    });
-}
-function renderHistory(){
-    const box=document.getElementById("history");box.innerHTML="";
-    if(!history.length){box.innerHTML='<div class="empty">A partida ainda não começou.</div>';return}
-    history.forEach((x,i)=>{const d=document.createElement("div");d.className="history-item";d.innerHTML=`<span class="round">${i+1}.</span> ${x.text}`;box.appendChild(d)});
-}
-function renderStatus(){
-    document.getElementById("roundNumber").textContent=round;
-    document.getElementById("seenCount").textContent=seenCards.length;
-    document.getElementById("handCount").textContent=hand.length;
-    document.getElementById("totalScore").textContent=totalScore;
-}
-function render(){
-    renderStatus();renderCards();renderAction();renderResult();renderStrategy();renderBuyList();renderSeen();renderHistory();
-}
-function holdCards(){alert("Segure a mão. A prioridade é completar sequências da mesma cor; quando uma carta for realmente descartável, o solver indicará qual.");}
-function undo(){
-    if(!history.length)return;
-    history.pop();
-    hand=[];seenCards=[];discardedCards=[];round=1;totalScore=0;gameFinished=false;
-    const events=[...history];history=[];
-    for(const e of events){
-        const m=e.text.match(/(?:Recebida|Recebeu)\s*([🔴🔵🟡])\s*(\d)/);
-        if(m){
-            const color=Object.keys(COLORS).find(c=>COLORS[c]===m[1]);
-            const card={id:crypto.randomUUID(),number:Number(m[2]),color};
-            hand.push(card);register(card);
-            if(e.text.startsWith("Recebeu"))round++;
-        }
-        const dm=e.text.match(/Descartou\s*([🔴🔵🟡])\s*(\d)/);
-        if(dm){
-            const color=Object.keys(COLORS).find(c=>COLORS[c]===dm[1]),n=Number(dm[2]);
-            const i=hand.findIndex(c=>c.number===n&&c.color===color);
-            if(i>=0)hand.splice(i,1);
-            discardedCards.push({number:n,color});
-        }
-        const sm=e.text.match(/\+(\d+)\s*pontos/);
-        if(sm)totalScore+=Number(sm[1]);
-        history.push(e);
+
+    const box=
+        document.getElementById(
+            "cards"
+        );
+
+
+    box.innerHTML="";
+
+
+    if(!hand.length){
+
+        box.innerHTML=
+            '<div class="empty">Nenhuma carta.</div>';
+
+        return;
+
     }
+
+
+    hand.forEach(
+        c=>{
+
+            const d=
+                document.createElement(
+                    "div"
+                );
+
+
+            d.className=
+                `card ${c.color}`;
+
+
+            d.innerHTML=`
+
+                ${c.number}
+
+                <small>
+                    ${COLOR_NAMES[c.color]}
+                </small>
+
+            `;
+
+
+            box.appendChild(d);
+
+        }
+    );
+
+}
+
+
+/*
+=========================================================
+CARTAS VISTAS
+=========================================================
+*/
+
+function renderSeen(){
+
+    const box=
+        document.getElementById(
+            "seenCards"
+        );
+
+
+    box.innerHTML="";
+
+
+    if(!seenCards.length){
+
+        box.innerHTML=
+            '<div class="empty">Nenhuma carta.</div>';
+
+        return;
+
+    }
+
+
+    [
+        ...seenCards
+    ]
+    .sort(
+        (a,b)=>
+            a.number-b.number ||
+            a.color.localeCompare(
+                b.color
+            )
+    )
+    .forEach(
+        c=>{
+
+            const s=
+                document.createElement(
+                    "span"
+                );
+
+
+            s.className=
+                `mini-card ${c.color}`;
+
+
+            s.textContent=
+                `${COLORS[c.color]} ${c.number}`;
+
+
+            box.appendChild(s);
+
+        }
+    );
+
+}
+
+
+/*
+=========================================================
+HISTÓRICO
+=========================================================
+*/
+
+function renderHistory(){
+
+    const box=
+        document.getElementById(
+            "history"
+        );
+
+
+    box.innerHTML="";
+
+
+    if(!history.length){
+
+        box.innerHTML=
+            '<div class="empty">A partida ainda não começou.</div>';
+
+        return;
+
+    }
+
+
+    history.forEach(
+        (x,i)=>{
+
+            const d=
+                document.createElement(
+                    "div"
+                );
+
+
+            d.className=
+                "history-item";
+
+
+            d.innerHTML=`
+
+                <span class="round">
+                    ${i+1}.
+                </span>
+
+                ${x.text}
+
+            `;
+
+
+            box.appendChild(d);
+
+        }
+    );
+
+}
+
+
+/*
+=========================================================
+STATUS
+=========================================================
+*/
+
+function renderStatus(){
+
+    document.getElementById(
+        "roundNumber"
+    ).textContent=
+        round;
+
+
+    document.getElementById(
+        "seenCount"
+    ).textContent=
+        seenCards.length;
+
+
+    document.getElementById(
+        "handCount"
+    ).textContent=
+        hand.length;
+
+
+    document.getElementById(
+        "totalScore"
+    ).textContent=
+        totalScore;
+
+}
+
+
+/*
+=========================================================
+RENDER GERAL
+=========================================================
+*/
+
+function render(){
+
+    renderStatus();
+
+    renderCards();
+
+    renderAction();
+
+    renderResult();
+
+    renderStrategy();
+
+    renderBuyList();
+
+    renderSeen();
+
+    renderHistory();
+
+}
+
+
+/*
+=========================================================
+SEGURAR
+=========================================================
+*/
+
+function holdCards(){
+
+    alert(
+        "Segure a mão. A prioridade é completar sequências da mesma cor. Quando uma carta for realmente descartável, o solver indicará qual."
+    );
+
+}
+
+
+/*
+=========================================================
+DESFAZER
+=========================================================
+*/
+
+function undo(){
+
+    if(!history.length)
+        return;
+
+
+    history.pop();
+
+
+    hand=[];
+    seenCards=[];
+    discardedCards=[];
+
+    round=1;
+    totalScore=0;
+    gameFinished=false;
+
+
+    const events=[
+        ...history
+    ];
+
+
+    history=[];
+
+
+    for(
+        const e of events
+    ){
+
+        const m=
+            e.text.match(
+                /(?:Recebida|Recebeu)\s*([🔴🔵🟡])\s*(\d)/
+            );
+
+
+        if(m){
+
+            const color=
+                Object.keys(
+                    COLORS
+                ).find(
+                    c=>COLORS[c]===m[1]
+                );
+
+
+            const card={
+
+                id:
+                    crypto.randomUUID(),
+
+                number:
+                    Number(m[2]),
+
+                color:
+                    color
+
+            };
+
+
+            hand.push(card);
+
+            register(card);
+
+
+            if(
+                e.text.startsWith(
+                    "Recebeu"
+                )
+            ){
+
+                round++;
+
+            }
+
+        }
+
+
+        const dm=
+            e.text.match(
+                /Descartou\s*([🔴🔵🟡])\s*(\d)/
+            );
+
+
+        if(dm){
+
+            const color=
+                Object.keys(
+                    COLORS
+                ).find(
+                    c=>COLORS[c]===dm[1]
+                );
+
+
+            const n=
+                Number(dm[2]);
+
+
+            const i=
+                hand.findIndex(
+                    c=>
+                    c.number===n &&
+                    c.color===color
+                );
+
+
+            if(i>=0){
+
+                hand.splice(
+                    i,
+                    1
+                );
+
+            }
+
+
+            discardedCards.push({
+
+                number:n,
+
+                color:color
+
+            });
+
+        }
+
+
+        const sm=
+            e.text.match(
+                /\+(\d+)\s*pontos/
+            );
+
+
+        if(sm){
+
+            totalScore+=
+                Number(sm[1]);
+
+        }
+
+
+        history.push(e);
+
+    }
+
+
     render();
+
 }
+
+
+/*
+=========================================================
+NOVA PARTIDA
+=========================================================
+*/
+
 function newGame(){
-    if(!confirm("Começar uma nova partida?"))return;
-    hand=[];seenCards=[];discardedCards=[];history=[];round=1;totalScore=0;gameFinished=false;render();
+
+    if(
+        !confirm(
+            "Começar uma nova partida?"
+        )
+    )
+        return;
+
+
+    hand=[];
+
+    seenCards=[];
+
+    discardedCards=[];
+
+    history=[];
+
+    round=1;
+
+    totalScore=0;
+
+    gameFinished=false;
+
+
+    render();
+
 }
+
+
 render();
+
 </script>
+
 </body>
 </html>
