@@ -1,3 +1,3 @@
 "# ballsandcows solver"
 
-"# muriommy solver" 
+"# muroomy solver" 
