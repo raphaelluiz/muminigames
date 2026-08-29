@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MU Roomy Solver PRO</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#111827;
+    color:#f3f4f6;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:25px;
+}
+
+h1{margin:0 0 5px}
+
+.subtitle{
+    color:#9ca3af;
+    margin-bottom:25px;
+}
+
+.panel{
+    background:#1f2937;
+    border:1px solid #374151;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:18px;
+}
+
+.controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:end;
+}
+
+.control label{
+    display:block;
+    color:#9ca3af;
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+select,input,button{
+    font-size:15px;
+    border-radius:8px;
+    padding:10px;
+}
+
+select,input{
+    background:#111827;
+    color:white;
+    border:1px solid #4b5563;
+}
+
+button{
+    border:0;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn-green{background:#22c55e;color:#052e16}
+.btn-blue{background:#2563eb;color:white}
+.btn-red{background:#ef4444;color:white}
+.btn-yellow{background:#f59e0b;color:#111827}
+.btn-gray{background:#374151;color:white}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    min-height:90px;
+}
+
+.card{
+    width:62px;
+    height:84px;
+    background:#f9fafb;
+    color:#111827;
+    border-radius:9px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    font-weight:bold;
+    border:2px solid #6b7280;
+}
+
+.card.red{color:#dc2626}
+.card.blue{color:#2563eb}
+.card.yellow{color:#ca8a04}
+
+.card small{
+    position:absolute;
+    bottom:4px;
+    font-size:10px;
+}
+
+.action{
+    background:#111827;
+    border:2px solid #22c55e;
+    border-radius:12px;
+    padding:20px;
+}
+
+.action.warning{border-color:#f59e0b}
+
+.action-title{
+    font-size:27px;
+    font-weight:bold;
+    color:#4ade80;
+}
+
+.action.warning .action-title{
+    color:#fbbf24;
+}
+
+.keep{margin-top:15px}
+
+.keep-card,
+.mini-card{
+    display:inline-block;
+    padding:8px 11px;
+    margin:3px;
+    background:#f9fafb;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.keep-card.red,.mini-card.red{color:#dc2626}
+.keep-card.blue,.mini-card.blue{color:#2563eb}
+.keep-card.yellow,.mini-card.yellow{color:#ca8a04}
+
+.score{
+    font-size:42px;
+    font-weight:bold;
+    color:#fbbf24;
+    margin:8px 0;
+}
+
+.stats{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.stat-number{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.muted{color:#9ca3af}
+.good{color:#4ade80}
+.warning{color:#fbbf24}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.result{
+    background:#111827;
+    border:1px solid #374151;
+    border-radius:10px;
+    padding:14px;
+    margin-top:10px;
+}
+
+.result-title{
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.tag{
+    display:inline-block;
+    background:#374151;
+    padding:4px 8px;
+    border-radius:999px;
+    font-size:12px;
+    margin-left:5px;
+}
+
+.buy-item{
+    padding:9px 10px;
+    margin:5px 0;
+    background:#111827;
+    border-radius:7px;
+}
+
+.history-item{
+    padding:10px;
+    margin-top:7px;
+    background:#111827;
+    border-radius:8px;
+    border-left:3px solid #4b5563;
+}
+
+.round{
+    font-weight:bold;
+    color:#fbbf24;
+}
+
+.empty{
+    color:#9ca3af;
+    padding:15px 0;
+}
+
+.hidden{display:none}
+
+.big-button{
+    margin-top:18px;
+    font-size:18px;
+    padding:13px 20px;
+}
+
+.strategy{
+    border:1px solid #374151;
+    background:#111827;
+    border-radius:9px;
+    padding:12px;
+    margin-top:10px;
+}
+
+.strategy strong{
+    color:#fbbf24;
+}
+
+@media(max-width:700px){
+    .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎴 MU Roomy — Solver PRO</h1>
+
+<div class="subtitle">
+Motor estratégico para maximizar a pontuação ao longo das 24 cartas.
+</div>
+
+
+<!-- STATUS -->
+
+<div class="panel">
+
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px">
+
+<div>
+<div class="muted">RODADA</div>
+<div id="roundNumber" class="stat-number">1</div>
+</div>
+
+<div>
+<div class="muted">CARTAS VISTAS</div>
+<div class="stat-number">
+<span id="seenCount">0</span>/24
+</div>
+</div>
+
+<div>
+<div class="muted">MÃO</div>
+<div class="stat-number">
+<span id="handCount">0</span>/5
+</div>
+</div>
+
+<div>
+<div class="muted">PONTOS</div>
+<div id="totalScore" class="stat-number">0</div>
+</div>
+
+<div>
+<div class="muted">ESTIMATIVA</div>
+<div id="expectedScore" class="stat-number">0</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ENTRADA -->
+
+<div class="panel">
+
+<div class="controls">
+
+<div class="control">
+<label>Número</label>
+
+<select id="number">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+</select>
+
+</div>
+
+<div class="control">
+<label>Cor</label>
+
+<select id="color">
+<option value="red">🔴 Vermelho</option>
+<option value="blue">🔵 Azul</option>
+<option value="yellow">🟡 Amarelo</option>
+</select>
+
+</div>
+
+<button class="btn-green" onclick="addCard()">
+Adicionar carta
+</button>
+
+<button class="btn-gray" onclick="undo()">
+↩ Desfazer
+</button>
+
+<button class="btn-red" onclick="newGame()">
+Nova partida
+</button>
+
+</div>
+
+<div style="margin-top:15px">
+
+<input
+id="quickInput"
+placeholder="Ex.: 3 vermelho"
+style="width:300px"
+onkeydown="if(event.key==='Enter')quickAdd()"
+>
+
+</div>
+
+</div>
+
+
+<!-- MÃO -->
+
+<div class="panel">
+
+<strong>SUA MÃO</strong>
+
+<div id="cards" class="cards" style="margin-top:15px"></div>
+
+</div>
+
+
+<!-- DECISÃO -->
+
+<div class="panel">
+
+<div class="muted">
+DECISÃO ESTRATÉGICA
+</div>
+
+<div id="action" class="action">
+
+<div class="action-title">
+Aguardando 5 cartas
+</div>
+
+<div class="muted">
+Informe sua mão atual.
+</div>
+
+</div>
+
+</div>
+
+
+<!-- COMPRA -->
+
+<div id="drawPanel" class="panel hidden">
+
+<div class="muted">
+🃏 PRÓXIMA CARTA
+</div>
+
+<h2>Informe a carta que você recebeu</h2>
+
+<div class="controls">
+
+<div class="control">
+<label>Número</label>
+
+<select id="drawNumber">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+</select>
+</div>
+
+<div class="control">
+
+<label>Cor</label>
+
+<select id="drawColor">
+
+<option value="red">🔴 Vermelho</option>
+<option value="blue">🔵 Azul</option>
+<option value="yellow">🟡 Amarelo</option>
+
+</select>
+
+</div>
+
+<button class="btn-blue" onclick="receiveCard()">
+Recebi esta carta
+</button>
+
+</div>
+
+</div>
+
+
+<div class="grid">
+
+<!-- SCORE -->
+
+<div class="panel">
+
+<div class="muted">
+MELHOR RESULTADO IMEDIATO
+</div>
+
+<div id="score" class="score">0</div>
+
+<div id="summary">
+Aguardando análise.
+</div>
+
+<div class="stats">
+
+<div>
+<div id="comboCount" class="stat-number">0</div>
+<div class="muted">Combinações</div>
+</div>
+
+<div>
+<div id="usedCount" class="stat-number">0</div>
+<div class="muted">Cartas usadas</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FUTURO -->
+
+<div class="panel">
+
+<div class="muted">
+🧠 ANÁLISE ESTRATÉGICA
+</div>
+
+<div id="strategy">
+<div class="empty">
+Aguardando análise.
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- COMBINAÇÕES -->
+
+<div class="panel">
+
+<div class="muted">
+COMBINAÇÕES DISPONÍVEIS
+</div>
+
+<div id="results">
+<div class="empty">
+Aguardando análise.
+</div>
+</div>
+
+</div>
+
+
+<!-- COMPRAS -->
+
+<div class="panel">
+
+<div class="muted">
+🎯 CARTAS MAIS VALIOSAS PARA O PLANO ATUAL
+</div>
+
+<div id="buyList">
+<div class="empty">
+Aguardando análise.
+</div>
+</div>
+
+</div>
+
+
+<!-- VISTAS -->
+
+<div class="panel">
+
+<div class="muted">
+🗂 CARTAS JÁ VISTAS
+</div>
+
+<div id="seenCards">
+<div class="empty">
+Nenhuma carta.
+</div>
+</div>
+
+</div>
+
+
+<!-- HISTÓRICO -->
+
+<div class="panel">
+
+<div class="muted">
+📜 HISTÓRICO
+</div>
+
+<div id="history">
+<div class="empty">
+A partida ainda não começou.
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/*
+==========================================================
+CONFIGURAÇÃO
+==========================================================
+*/
+
+const COLORS={
+    red:"🔴",
+    blue:"🔵",
+    yellow:"🟡"
+};
+
+const COLOR_NAMES={
+    red:"Vermelho",
+    blue:"Azul",
+    yellow:"Amarelo"
+};
+
+
+/*
+Pontuação.
+*/
+
+const SAME_COLOR_SCORE={
+    3:50,
+    4:60,
+    5:70,
+    6:80,
+    7:90,
+    8:100
+};
+
+const DIFFERENT_COLOR_SCORE={
+    3:10,
+    4:20,
+    5:30,
+    6:40,
+    7:50,
+    8:60
+};
+
+const TRIPLE_SCORE={
+    1:20,
+    2:30,
+    3:40,
+    4:50,
+    5:60,
+    6:70,
+    7:80,
+    8:90
+};
+
+
+/*
+==========================================================
+ESTADO
+==========================================================
+*/
+
+let hand=[];
+let seenCards=[];
+let discardedCards=[];
+let history=[];
+
+let round=1;
+let totalScore=0;
+let gameFinished=false;
+
+
+/*
+==========================================================
+BARALHO
+==========================================================
+*/
+
+function generateDeck(){
+
+    const deck=[];
+
+    for(let n=1;n<=8;n++){
+
+        for(const color of [
+            "red",
+            "blue",
+            "yellow"
+        ]){
+
+            deck.push({
+                number:n,
+                color:color
+            });
+
+        }
+
+    }
+
+    return deck;
+}
+
+
+function cardKey(card){
+
+    return `${card.number}-${card.color}`;
+}
+
+
+function alreadySeen(number,color){
+
+    return seenCards.some(c =>
+        c.number===number &&
+        c.color===color
+    );
+
+}
+
+
+function registerSeen(card){
+
+    if(!alreadySeen(card.number,card.color)){
+
+        seenCards.push({
+            number:card.number,
+            color:card.color
+        });
+
+    }
+
+}
+
+
+function availableCards(){
+
+    return generateDeck().filter(c =>
+        !alreadySeen(c.number,c.color)
+    );
+
+}
+
+
+/*
+==========================================================
+COMBINAÇÕES
+==========================================================
+*/
+
+function generateCombinations(cards){
+
+    const combinations=[];
+
+
+    function add(combo,type,score){
+
+        combinations.push({
+            cards:[...combo],
+            type:type,
+            score:score
+        });
+
+    }
+
+
+    /*
+    TRINCAS
+    */
+
+    for(let n=1;n<=8;n++){
+
+        const same=
+            cards.filter(c=>c.number===n);
+
+
+        if(same.length>=3){
+
+            /*
+            Cada combinação de 3 cores diferentes.
+            */
+
+            for(let i=0;i<same.length;i++){
+
+                for(let j=i+1;j<same.length;j++){
+
+                    for(
+                        let k=j+1;
+                        k<same.length;
+                        k++
+                    ){
+
+                        add(
+                            [
+                                same[i],
+                                same[j],
+                                same[k]
+                            ],
+                            `Trinca de ${n}`,
+                            TRIPLE_SCORE[n]
+                        );
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+    /*
+    SEQUÊNCIAS
+    */
+
+    for(let length=3;length<=8;length++){
+
+        for(
+            let start=1;
+            start<=9-length;
+            start++
+        ){
+
+            const numbers=[];
+
+            for(
+                let n=start;
+                n<start+length;
+                n++
+            ){
+
+                numbers.push(n);
+
+            }
+
+
+            /*
+            MESMA COR
+            */
+
+            for(const color of [
+                "red",
+                "blue",
+                "yellow"
+            ]){
+
+                const seq=[];
+
+                let valid=true;
+
+                for(const n of numbers){
+
+                    const card=
+                        cards.find(c =>
+                            c.number===n &&
+                            c.color===color
+                        );
+
+
+                    if(!card){
+
+                        valid=false;
+                        break;
+
+                    }
+
+
+                    seq.push(card);
+
+                }
+
+
+                if(valid){
+
+                    add(
+                        seq,
+                        `Sequência ${length} — ${COLOR_NAMES[color]}`,
+                        SAME_COLOR_SCORE[length]
+                    );
+
+                }
+
+            }
+
+
+            /*
+            CORES DIFERENTES
+            */
+
+            function build(index,selected){
+
+                if(index===numbers.length){
+
+                    const colors=
+                        new Set(
+                            selected.map(c=>c.color)
+                        );
+
+
+                    if(colors.size>=2){
+
+                        add(
+                            selected,
+                            `Sequência ${length} — cores diferentes`,
+                            DIFFERENT_COLOR_SCORE[length]
+                        );
+
+                    }
+
+                    return;
+
+                }
+
+
+                const n=numbers[index];
+
+
+                for(const color of [
+                    "red",
+                    "blue",
+                    "yellow"
+                ]){
+
+                    const card=
+                        cards.find(c =>
+                            c.number===n &&
+                            c.color===color
+                        );
+
+
+                    if(!card)
+                        continue;
+
+
+                    selected.push(card);
+
+
+                    build(
+                        index+1,
+                        selected
+                    );
+
+
+                    selected.pop();
+
+                }
+
+            }
+
+
+            build(0,[]);
+
+        }
+
+    }
+
+
+    return combinations;
+
+}
+
+
+/*
+==========================================================
+MELHOR CONJUNTO
+==========================================================
+*/
+
+function bestCombination(cards){
+
+    const combos=
+        generateCombinations(cards);
+
+
+    let best={
+        score:0,
+        chosen:[]
+    };
+
+
+    function search(index,used,chosen,score){
+
+        if(
+            score>best.score ||
+            (
+                score===best.score &&
+                chosen.length>best.chosen.length
+            )
+        ){
+
+            best={
+                score:score,
+                chosen:[...chosen]
+            };
+
+        }
+
+
+        for(let i=index;i<combos.length;i++){
+
+            const combo=combos[i];
+
+
+            if(
+                combo.cards.some(c =>
+                    used.has(c.id)
+                )
+            )
+                continue;
+
+
+            combo.cards.forEach(c =>
+                used.add(c.id)
+            );
+
+
+            chosen.push(combo);
+
+
+            search(
+                i+1,
+                used,
+                chosen,
+                score+combo.score
+            );
+
+
+            chosen.pop();
+
+
+            combo.cards.forEach(c =>
+                used.delete(c.id)
+            );
+
+        }
+
+    }
+
+
+    search(
+        0,
+        new Set(),
+        [],
+        0
+    );
+
+
+    return best;
+
+}
+
+
+/*
+==========================================================
+POTENCIAL FUTURO
+==========================================================
+*/
+
+function futurePotential(cards){
+
+    let value=0;
+
+
+    /*
+    Pares de número.
+    */
+
+    for(let n=1;n<=8;n++){
+
+        const count=
+            cards.filter(c =>
+                c.number===n
+            ).length;
+
+
+        if(count===2)
+            value+=8;
+
+
+        if(count>=3)
+            value+=18;
+
+    }
+
+
+    /*
+    Proximidade de sequências.
+    */
+
+    for(const color of [
+        "red",
+        "blue",
+        "yellow"
+    ]){
+
+        const nums=
+            cards
+            .filter(c=>c.color===color)
+            .map(c=>c.number)
+            .sort((a,b)=>a-b);
+
+
+        for(let i=0;i<nums.length-1;i++){
+
+            const diff=
+                nums[i+1]-nums[i];
+
+
+            if(diff===1)
+                value+=12;
+
+            else if(diff===2)
+                value+=5;
+
+        }
+
+    }
+
+
+    return value;
+
+}
+
+
+/*
+==========================================================
+VALOR DE UMA CARTA
+==========================================================
+*/
+
+function cardFutureValue(card,baseCards){
+
+    const simulated=[
+        ...baseCards,
+        {
+            id:"simulation",
+            number:card.number,
+            color:card.color
+        }
+    ];
+
+
+    const combo=
+        bestCombination(simulated);
+
+
+    const future=
+        futurePotential(simulated);
+
+
+    return combo.score*10+future;
+
+}
+
+
+/*
+==========================================================
+MELHOR DESCARTE
+==========================================================
+*/
+
+function analyzeDiscard(discard){
+
+    const remaining=
+        hand.filter(c=>c.id!==discard.id);
+
+
+    const candidates=
+        availableCards()
+        .map(draw=>({
+
+            card:draw,
+
+            value:
+                cardFutureValue(
+                    draw,
+                    remaining
+                )
+
+        }))
+        .sort((a,b)=>b.value-a.value);
+
+
+    const best=candidates[0];
+
+
+    return {
+
+        discard:discard,
+
+        remaining:remaining,
+
+        bestDraw:best,
+
+        candidates:candidates
+
+    };
+
+}
+
+
+/*
+==========================================================
+ANÁLISE ESTRATÉGICA
+==========================================================
+*/
+
+function strategicAnalysis(){
+
+    if(hand.length!==5)
+        return null;
+
+
+    /*
+    1. Combinação imediata.
+    */
+
+    const immediate=
+        bestCombination(hand);
+
+
+    /*
+    2. Analisa todos os descartes.
+    */
+
+    const discardOptions=
+        hand.map(c =>
+            analyzeDiscard(c)
+        );
+
+
+    /*
+    Para cada descarte calculamos:
+    
+    valor da carta que provavelmente
+    queremos receber + potencial.
+    */
+
+    discardOptions.forEach(option=>{
+
+        option.futureValue=
+            option.bestDraw
+            ?
+            option.bestDraw.value
+            :
+            0;
+
+    });
+
+
+    discardOptions.sort(
+        (a,b)=>
+            b.futureValue-a.futureValue
+    );
+
+
+    const bestDiscard=
+        discardOptions[0];
+
+
+    /*
+    ------------------------------------------------------
+    DECISÃO INTELIGENTE
+    ------------------------------------------------------
+
+    Não basta dizer:
+
+       combinação agora = jogar.
+
+    Comparamos o ganho imediato com o
+    potencial futuro.
+
+    */
+
+    if(immediate.score>0){
+
+        /*
+        Quanto maior a combinação atual,
+        maior a vantagem de jogar.
+
+        Mas uma combinação pequena pode ser
+        estrategicamente inferior a uma mão
+        muito próxima de uma combinação grande.
+        */
+
+        const remainingAfterPlay=
+            hand.filter(c=>{
+
+                const used=
+                    immediate.chosen
+                    .some(combo =>
+                        combo.cards
+                        .some(x=>x.id===c.id)
+                    );
+
+                return !used;
+
+            });
+
+
+        const futureAfterPlay=
+            futurePotential(
+                remainingAfterPlay
+            );
+
+
+        const playValue=
+            immediate.score*10+
+            futureAfterPlay;
+
+
+        const holdValue=
+            bestDiscard
+            ?
+            bestDiscard.futureValue
+            :
+            0;
+
+
+        /*
+        Se o ganho imediato é claramente superior,
+        jogar.
+
+        Caso contrário, segurar e procurar melhorar.
+        */
+
+        if(
+            playValue>=holdValue
+        ){
+
+            return {
+
+                type:"play",
+
+                combination:immediate,
+
+                strategicValue:playValue,
+
+                alternativeValue:holdValue
+
+            };
+
+        }
+
+
+        return {
+
+            type:"hold",
+
+            combination:immediate,
+
+            discard:bestDiscard,
+
+            strategicValue:holdValue,
+
+            alternativeValue:playValue
+
+        };
+
+    }
+
+
+    /*
+    Sem combinação:
+    obrigatoriamente procurar o melhor descarte.
+    */
+
+    return {
+
+        type:"discard",
+
+        discard:bestDiscard,
+
+        strategicValue:
+            bestDiscard
+            ?
+            bestDiscard.futureValue
+            :
+            0
+
+    };
+
+}
+
+
+/*
+==========================================================
+ADICIONAR CARTA
+==========================================================
+*/
+
+function addCard(){
+
+    if(gameFinished)
+        return;
+
+
+    if(hand.length>=5){
+
+        alert(
+            "Sua mão já possui 5 cartas."
+        );
+
+        return;
+
+    }
+
+
+    const number=
+        Number(
+            document.getElementById("number").value
+        );
+
+
+    const color=
+        document.getElementById("color").value;
+
+
+    if(hand.some(c =>
+        c.number===number &&
+        c.color===color
+    )){
+
+        alert(
+            "Essa carta já está na sua mão."
+        );
+
+        return;
+
+    }
+
+
+    if(alreadySeen(number,color)){
+
+        alert(
+            "Essa carta já foi registrada."
+        );
+
+        return;
+
+    }
+
+
+    const card={
+
+        id:crypto.randomUUID(),
+
+        number:number,
+
+        color:color
+
+    };
+
+
+    hand.push(card);
+
+    registerSeen(card);
+
+
+    history.push({
+
+        type:"receive",
+
+        text:
+        `Recebida ${COLORS[color]} ${number}`
+
+    });
+
+
+    render();
+
+}
+
+
+/*
+==========================================================
+QUICK ADD
+==========================================================
+*/
+
+function quickAdd(){
+
+    const value=
+        document
+        .getElementById("quickInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+
+    const match=
+        value.match(
+            /^([1-8])\s+(vermelho|vermelha|red|azul|blue|amarelo|amarela|yellow)$/
+        );
+
+
+    if(!match){
+
+        alert(
+            'Exemplo: "3 vermelho"'
+        );
+
+        return;
+
+    }
+
+
+    const map={
+        vermelho:"red",
+        vermelha:"red",
+        red:"red",
+        azul:"blue",
+        blue:"blue",
+        amarelo:"yellow",
+        amarela:"yellow",
+        yellow:"yellow"
+    };
+
+
+    document.getElementById("number").value=
+        match[1];
+
+
+    document.getElementById("color").value=
+        map[match[2]];
+
+
+    document.getElementById("quickInput").value="";
+
+
+    addCard();
+
+}
+
+
+/*
+==========================================================
+JOGAR COMBINAÇÃO
+==========================================================
+*/
+
+function playCombination(){
+
+    const analysis=
+        strategicAnalysis();
+
+
+    if(
+        !analysis ||
+        (
+            analysis.type!=="play" &&
+            analysis.type!=="hold"
+        )
+    )
+        return;
+
+
+    /*
+    Se o solver diz HOLD,
+    não executamos automaticamente.
+    */
+
+    if(analysis.type==="hold"){
+
+        alert(
+            "A análise estratégica indica que é melhor segurar as cartas e tentar melhorar a mão."
+        );
+
+        return;
+
+    }
+
+
+    const combo=
+        analysis.combination;
+
+
+    totalScore+=combo.score;
+
+
+    const usedIds=new Set();
+
+
+    combo.chosen.forEach(c =>
+        c.cards.forEach(card =>
+            usedIds.add(card.id)
+        )
+    );
+
+
+    hand=
+        hand.filter(c =>
+            !usedIds.has(c.id)
+        );
+
+
+    history.push({
+
+        type:"play",
+
+        text:
+        `🏆 Jogou ${
+            combo.chosen
+            .map(c=>c.type)
+            .join(" + ")
+        } — +${combo.score} pontos`
+
+    });
+
+
+    render();
+
+}
+
+
+/*
+==========================================================
+DESCARTAR
+==========================================================
+*/
+
+function performDiscard(){
+
+    const analysis=
+        strategicAnalysis();
+
+
+    if(
+        !analysis ||
+        !analysis.discard
+    )
+        return;
+
+
+    const card=
+        analysis.discard.discard;
+
+
+    hand=
+        hand.filter(c =>
+            c.id!==card.id
+        );
+
+
+    discardedCards.push({
+
+        number:card.number,
+
+        color:card.color
+
+    });
+
+
+    history.push({
+
+        type:"discard",
+
+        text:
+        `🗑️ Descartou ${COLORS[card.color]} ${card.number}`
+
+    });
+
+
+    render();
+
+}
+
+
+/*
+==========================================================
+SEGURAR MÃO
+==========================================================
+*/
+
+function holdCards(){
+
+    alert(
+        "Mantenha essas cartas. O solver considera que elas possuem maior potencial para a próxima carta."
+    );
+
+}
+
+
+/*
+==========================================================
+RECEBER CARTA
+==========================================================
+*/
+
+function receiveCard(){
+
+    if(hand.length!==4){
+
+        alert(
+            "Depois do descarte, sua mão deve possuir 4 cartas."
+        );
+
+        return;
+
+    }
+
+
+    const number=
+        Number(
+            document.getElementById("drawNumber").value
+        );
+
+
+    const color=
+        document.getElementById("drawColor").value;
+
+
+    if(alreadySeen(number,color)){
+
+        alert(
+            "Essa carta já foi registrada."
+        );
+
+        return;
+
+    }
+
+
+    const card={
+
+        id:crypto.randomUUID(),
+
+        number:number,
+
+        color:color
+
+    };
+
+
+    hand.push(card);
+
+    registerSeen(card);
+
+
+    history.push({
+
+        type:"draw",
+
+        text:
+        `🃏 Recebeu ${COLORS[color]} ${number}`
+
+    });
+
+
+    round++;
+
+
+    if(seenCards.length>=24){
+
+        gameFinished=true;
+
+        history.push({
+
+            type:"finish",
+
+            text:
+            `🏆 Fim da partida — ${totalScore} pontos`
+
+        });
+
+    }
+
+
+    render();
+
+}
+
+
+/*
+==========================================================
+RENDER AÇÃO
+==========================================================
+*/
+
+function renderAction(){
+
+    const box=
+        document.getElementById("action");
+
+
+    const drawPanel=
+        document.getElementById("drawPanel");
+
+
+    if(gameFinished){
+
+        box.className="action";
+
+
+        box.innerHTML=`
+
+        <div class="action-title">
+        🏆 PARTIDA FINALIZADA
+        </div>
+
+        <div style="font-size:22px;margin-top:10px">
+        Pontuação:
+        <strong>${totalScore}</strong>
+        </div>
+
+        `;
+
+
+        drawPanel.classList.add("hidden");
+
+        return;
+
+    }
+
+
+    if(hand.length<5){
+
+        box.className="action warning";
+
+
+        box.innerHTML=`
+
+        <div class="action-title">
+        Aguardando ${5-hand.length} carta(s)
+        </div>
+
+        <div class="muted">
+        O motor estratégico começa quando sua mão possuir 5 cartas.
+        </div>
+
+        `;
+
+
+        drawPanel.classList.add("hidden");
+
+        return;
+
+    }
+
+
+    const analysis=
+        strategicAnalysis();
+
+
+    /*
+    JOGAR
+    */
+
+    if(analysis.type==="play"){
+
+        box.className="action";
+
+
+        box.innerHTML=`
+
+        <div class="action-title">
+        🏆 JOGAR
+        </div>
+
+        <div style="font-size:24px;margin-top:8px">
+        +${analysis.combination.score} pontos
+        </div>
+
+        <div class="keep">
+
+        ${analysis.combination.chosen
+            .map(combo=>`
+
+            <div class="result">
+
+            <strong>
+            ${combo.type}
+            </strong>
+
+            <span class="tag">
+            +${combo.score}
+            </span>
+
+            <div style="margin-top:8px">
+
+            ${combo.cards.map(card=>`
+
+            <span class="keep-card ${card.color}">
+            ${COLORS[card.color]} ${card.number}
+            </span>
+
+            `).join("")}
+
+            </div>
+
+            </div>
+
+        `).join("")}
+
+        </div>
+
+        <div class="strategy">
+
+        🧠 Valor estratégico:
+        <strong>${analysis.strategicValue}</strong>
+
+        </div>
+
+        <button
+        class="btn-green big-button"
+        onclick="playCombination()"
+        >
+        🏆 JOGAR E GANHAR ${analysis.combination.score}
+        </button>
+
+        `;
+
+
+        drawPanel.classList.add("hidden");
+
+        return;
+
+    }
+
+
+    /*
+    HOLD
+    */
+
+    if(analysis.type==="hold"){
+
+        const discard=
+            analysis.discard;
+
+
+        box.className="action warning";
+
+
+        box.innerHTML=`
+
+        <div class="action-title">
+        🧠 NÃO JOGAR AINDA
+        </div>
+
+        <div style="margin-top:10px;font-size:18px">
+
+        Existe uma combinação de
+        <strong>
+        +${analysis.combination.score}
+        </strong>
+
+        mas o motor prevê uma estratégia
+        potencialmente melhor.
+
+        </div>
+
+        <div class="strategy">
+
+        ⭐ Melhor carta para preservar/aguardar:
+
+        <br><br>
+
+        <strong style="font-size:25px">
+
+        ${COLORS[discard.bestDraw.card.color]}
+        ${discard.bestDraw.card.number}
+
+        </strong>
+
+        </div>
+
+        <div class="strategy">
+
+        Valor de esperar:
+        <strong>
+        ${analysis.strategicValue}
+        </strong>
+
+        <br><br>
+
+        Valor jogando agora:
+        <strong>
+        ${analysis.alternativeValue}
+        </strong>
+
+        </div>
+
+        <button
+        class="btn-yellow big-button"
+        onclick="holdCards()"
+        >
+        🧠 SEGURAR MÃO
+        </button>
+
+        `;
+
+
+        drawPanel.classList.add("hidden");
+
+        return;
+
+    }
+
+
+    /*
+    DESCARTAR
+    */
+
+    const discard=
+        analysis.discard;
+
+
+    const card=
+        discard.discard;
+
+
+    box.className="action warning";
+
+
+    box.innerHTML=`
+
+    <div class="action-title">
+    🗑️ MELHOR DESCARTE
+    </div>
+
+    <div style="font-size:30px;margin-top:10px">
+
+    ${COLORS[card.color]}
+    ${card.number}
+
+    </div>
+
+    <div class="keep">
+
+    <strong>Manter:</strong>
+
+    <br>
+
+    ${discard.remaining.map(c=>`
+
+    <span class="keep-card ${c.color}">
+    ${COLORS[c.color]} ${c.number}
+    </span>
+
+    `).join("")}
+
+    </div>
+
+    <div class="strategy">
+
+    🎯 Carta mais desejada:
+
+    <br><br>
+
+    <strong style="font-size:28px">
+
+    ${COLORS[discard.bestDraw.card.color]}
+    ${discard.bestDraw.card.number}
+
+    </strong>
+
+    <br><br>
+
+    Valor estratégico:
+    <strong>${analysis.strategicValue}</strong>
+
+    </div>
+
+    <button
+    class="btn-red big-button"
+    onclick="performDiscard()"
+    >
+    🗑️ DESCARTAR ${COLORS[card.color]} ${card.number}
+    </button>
+
+    `;
+
+
+    drawPanel.classList.remove("hidden");
+
+
+    if(discard.bestDraw){
+
+        document.getElementById("drawNumber").value=
+            discard.bestDraw.card.number;
+
+
+        document.getElementById("drawColor").value=
+            discard.bestDraw.card.color;
+
+    }
+
+}
+
+
+/*
+==========================================================
+RESULTADO
+==========================================================
+*/
+
+function renderResult(){
+
+    const result=
+        hand.length===5
+        ?
+        bestCombination(hand)
+        :
+        {
+            score:0,
+            chosen:[]
+        };
+
+
+    document.getElementById("score")
+        .textContent=result.score;
+
+
+    document.getElementById("comboCount")
+        .textContent=result.chosen.length;
+
+
+    const used=
+        result.chosen.reduce(
+            (sum,c)=>sum+c.cards.length,
+            0
+        );
+
+
+    document.getElementById("usedCount")
+        .textContent=used;
+
+
+    document.getElementById("summary")
+        .innerHTML=
+        result.score>0
+        ?
+        `<span class="good">
+        Melhor combinação imediata encontrada.
+        </span>`
+        :
+        `<span class="warning">
+        Nenhuma combinação completa.
+        </span>`;
+
+
+    const container=
+        document.getElementById("results");
+
+
+    container.innerHTML="";
+
+
+    if(result.chosen.length===0){
+
+        container.innerHTML=
+            '<div class="empty">Nenhuma combinação.</div>';
+
+        return;
+
+    }
+
+
+    result.chosen.forEach((combo,index)=>{
+
+        const div=
+            document.createElement("div");
+
+
+        div.className="result";
+
+
+        div.innerHTML=`
+
+        <div class="result-title">
+
+        ${index+1}.
+        ${combo.type}
+
+        <span class="tag">
+        +${combo.score}
+        </span>
+
+        </div>
+
+        <div>
+
+        ${combo.cards.map(card=>`
+
+        <span class="mini-card ${card.color}">
+        ${COLORS[card.color]} ${card.number}
+        </span>
+
+        `).join("")}
+
+        </div>
+
+        `;
+
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/*
+==========================================================
+ESTRATÉGIA
+==========================================================
+*/
+
+function renderStrategy(){
+
+    const box=
+        document.getElementById("strategy");
+
+
+    if(hand.length!==5){
+
+        box.innerHTML=
+            '<div class="empty">Aguardando 5 cartas.</div>';
+
+        document.getElementById("expectedScore")
+            .textContent=totalScore;
+
+        return;
+
+    }
+
+
+    const analysis=
+        strategicAnalysis();
+
+
+    if(!analysis){
+
+        box.innerHTML=
+            '<div class="empty">Sem análise.</div>';
+
+        return;
+
+    }
+
+
+    document.getElementById("expectedScore")
+        .textContent=
+        totalScore+
+        Math.round(
+            analysis.strategicValue/10
+        );
+
+
+    if(analysis.type==="play"){
+
+        box.innerHTML=`
+
+        <div class="strategy">
+
+        🏆 <strong>JOGAR AGORA</strong>
+
+        <br><br>
+
+        Ganho imediato:
+        <strong>
+        +${analysis.combination.score}
+        </strong>
+
+        <br><br>
+
+        O ganho imediato supera o potencial
+        calculado para continuar segurando.
+
+        </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    if(analysis.type==="hold"){
+
+        box.innerHTML=`
+
+        <div class="strategy">
+
+        🧠 <strong>SEGURAR</strong>
+
+        <br><br>
+
+        A combinação atual vale:
+        <strong>
+        ${analysis.combination.score}
+        </strong>
+
+        <br><br>
+
+        Porém o potencial futuro calculado
+        é superior.
+
+        </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    box.innerHTML=`
+
+    <div class="strategy">
+
+    🗑️ <strong>DESCARTAR</strong>
+
+    <br><br>
+
+    Não existe combinação completa.
+
+    <br><br>
+
+    O descarte escolhido maximiza
+    o potencial da próxima mão.
+
+    </div>
+
+    `;
+
+}
+
+
+/*
+==========================================================
+LISTA DE COMPRAS
+==========================================================
+*/
+
+function renderBuyList(){
+
+    const box=
+        document.getElementById("buyList");
+
+
+    if(hand.length!==5){
+
+        box.innerHTML=
+            '<div class="empty">Aguardando 5 cartas.</div>';
+
+        return;
+
+    }
+
+
+    const available=
+        availableCards()
+        .map(card=>({
+
+            card:card,
+
+            value:
+                cardFutureValue(
+                    card,
+                    hand
+                )
+
+        }))
+        .sort((a,b)=>b.value-a.value)
+        .slice(0,12);
+
+
+    box.innerHTML="";
+
+
+    available.forEach((item,index)=>{
+
+        const div=
+            document.createElement("div");
+
+
+        div.className="buy-item";
+
+
+        div.innerHTML=`
+
+        <strong>#${index+1}</strong>
+
+        ${COLORS[item.card.color]}
+        ${item.card.number}
+
+        <span class="tag">
+        valor ${item.value}
+        </span>
+
+        `;
+
+
+        box.appendChild(div);
+
+    });
+
+}
+
+
+/*
+==========================================================
+MÃO
+==========================================================
+*/
+
+function renderCards(){
+
+    const box=
+        document.getElementById("cards");
+
+
+    box.innerHTML="";
+
+
+    if(hand.length===0){
+
+        box.innerHTML=
+            '<div class="empty">Nenhuma carta.</div>';
+
+        return;
+
+    }
+
+
+    hand.forEach(card=>{
+
+        const div=
+            document.createElement("div");
+
+
+        div.className=
+            `card ${card.color}`;
+
+
+        div.innerHTML=`
+
+        ${card.number}
+
+        <small>
+        ${COLOR_NAMES[card.color]}
+        </small>
+
+        `;
+
+
+        box.appendChild(div);
+
+    });
+
+}
+
+
+/*
+==========================================================
+VISTAS
+==========================================================
+*/
+
+function renderSeen(){
+
+    const box=
+        document.getElementById("seenCards");
+
+
+    box.innerHTML="";
+
+
+    if(seenCards.length===0){
+
+        box.innerHTML=
+            '<div class="empty">Nenhuma carta.</div>';
+
+        return;
+
+    }
+
+
+    [...seenCards]
+    .sort(
+        (a,b)=>
+            a.number-b.number ||
+            a.color.localeCompare(b.color)
+    )
+    .forEach(card=>{
+
+        const span=
+            document.createElement("span");
+
+
+        span.className=
+            `mini-card ${card.color}`;
+
+
+        span.textContent=
+            `${COLORS[card.color]} ${card.number}`;
+
+
+        box.appendChild(span);
+
+    });
+
+}
+
+
+/*
+==========================================================
+HISTÓRICO
+==========================================================
+*/
+
+function renderHistory(){
+
+    const box=
+        document.getElementById("history");
+
+
+    box.innerHTML="";
+
+
+    if(history.length===0){
+
+        box.innerHTML=
+            '<div class="empty">Nenhuma ação.</div>';
+
+        return;
+
+    }
+
+
+    history.forEach((item,index)=>{
+
+        const div=
+            document.createElement("div");
+
+
+        div.className="history-item";
+
+
+        div.innerHTML=`
+
+        <span class="round">
+        ${index+1}.
+        </span>
+
+        ${item.text}
+
+        `;
+
+
+        box.appendChild(div);
+
+    });
+
+}
+
+
+/*
+==========================================================
+STATUS
+==========================================================
+*/
+
+function renderStatus(){
+
+    document.getElementById("roundNumber")
+        .textContent=round;
+
+    document.getElementById("seenCount")
+        .textContent=seenCards.length;
+
+    document.getElementById("handCount")
+        .textContent=hand.length;
+
+    document.getElementById("totalScore")
+        .textContent=totalScore;
+
+}
+
+
+/*
+==========================================================
+RENDER
+==========================================================
+*/
+
+function render(){
+
+    renderStatus();
+
+    renderCards();
+
+    renderAction();
+
+    renderResult();
+
+    renderStrategy();
+
+    renderBuyList();
+
+    renderSeen();
+
+    renderHistory();
+
+}
+
+
+/*
+==========================================================
+DESFAZER
+==========================================================
+*/
+
+function undo(){
+
+    if(history.length===0)
+        return;
+
+
+    history.pop();
+
+
+    /*
+    Reconstrução simples.
+    */
+
+    hand=[];
+    seenCards=[];
+    discardedCards=[];
+    round=1;
+    totalScore=0;
+    gameFinished=false;
+
+
+    const events=[...history];
+
+    history=[];
+
+
+    for(const event of events){
+
+        const text=event.text;
+
+
+        /*
+        Recebidas / recebidas / compradas
+        */
+
+        const match=
+            text.match(
+                /(?:Recebida|Recebeu|Comprada)\s*([🔴🔵🟡])\s*(\d)/
+            );
+
+
+        if(match){
+
+            const emoji=match[1];
+
+            const number=
+                Number(match[2]);
+
+
+            const color=
+                Object.keys(COLORS)
+                .find(c=>COLORS[c]===emoji);
+
+
+            const card={
+
+                id:crypto.randomUUID(),
+
+                number:number,
+
+                color:color
+
+            };
+
+
+            hand.push(card);
+
+            registerSeen(card);
+
+
+            if(
+                text.startsWith("Recebeu") ||
+                text.startsWith("Comprada")
+            ){
+
+                round++;
+
+            }
+
+        }
+
+
+        /*
+        Descarte.
+        */
+
+        const discardMatch=
+            text.match(
+                /Descartou\s*([🔴🔵🟡])\s*(\d)/
+            );
+
+
+        if(discardMatch){
+
+            const emoji=
+                discardMatch[1];
+
+
+            const number=
+                Number(discardMatch[2]);
+
+
+            const color=
+                Object.keys(COLORS)
+                .find(c=>COLORS[c]===emoji);
+
+
+            const index=
+                hand.findIndex(c =>
+                    c.number===number &&
+                    c.color===color
+                );
+
+
+            if(index>=0)
+                hand.splice(index,1);
+
+
+            discardedCards.push({
+                number:number,
+                color:color
+            });
+
+        }
+
+
+        /*
+        Pontuação.
+        */
+
+        const scoreMatch=
+            text.match(
+                /\+(\d+)\s*pontos/
+            );
+
+
+        if(scoreMatch){
+
+            totalScore+=
+                Number(scoreMatch[1]);
+
+        }
+
+
+        history.push(event);
+
+    }
+
+
+    render();
+
+}
+
+
+/*
+==========================================================
+NOVA PARTIDA
+==========================================================
+*/
+
+function newGame(){
+
+    if(
+        !confirm(
+            "Começar uma nova partida?"
+        )
+    )
+        return;
+
+
+    hand=[];
+    seenCards=[];
+    discardedCards=[];
+    history=[];
+
+    round=1;
+    totalScore=0;
+    gameFinished=false;
+
+
+    render();
+
+}
+
+
+/*
+==========================================================
+START
+==========================================================
+*/
+
+render();
+
+</script>
+
+</body>
+</html>
