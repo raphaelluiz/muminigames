@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <title>Balls and Cows — Solver</title>
+  <style>
+    :root{color-scheme:dark;--ink:#edf2fb;--muted:#9ba9bf;--line:#303a4b;--blue:#78a9ff;--blue-soft:#1b2a43;--green:#66d6ae;--red:#ff9c9c;--card:#191f2b;--bg:#10141d;--shadow:0 10px 30px #0003}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(940px,100%);margin:auto;padding:34px 20px 52px}.top{margin-bottom:24px}.eyebrow{margin:0 0 5px;color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}h1{margin:0;font-size:clamp(25px,4vw,34px);letter-spacing:-.03em}.intro{margin:6px 0 0;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}h2{margin:0 0 16px;font-size:17px}.guess{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;background:var(--blue-soft);border:1px solid #344a6d;border-radius:12px}.guess-label{color:#bdcbe0;font-size:13px;font-weight:650}.digits{font-size:clamp(32px,7vw,45px);font-weight:800;letter-spacing:.16em;color:#a9c8ff;font-variant-numeric:tabular-nums}.answer{font-size:14px;font-weight:700;color:var(--green);letter-spacing:0}
+    .score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.field label{display:block;margin-bottom:7px;font-size:13px;font-weight:700}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.choice{min-height:43px;border:1px solid #3a4659;border-radius:9px;background:#202837;color:#dce6f5;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}.choice:hover:not(:disabled){background:#29374b}.choice[aria-pressed="true"]{border-color:var(--blue);background:#244372;color:#fff;box-shadow:inset 0 0 0 1px var(--blue)}.choice:disabled{cursor:not-allowed;opacity:.35}.choice:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #8bb3ff;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{min-height:44px;padding:9px 15px;border:1px solid #3a4659;border-radius:9px;background:#202837;color:var(--ink);font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation}.btn:hover{background:#29374b}.primary{border-color:#4a83e8;background:#2864c5;color:#fff}.primary:hover{background:#3475dc}.btn:disabled{cursor:not-allowed;opacity:.5}.message{min-height:22px;margin:11px 0 0;color:var(--red);font-size:13px}.stats{display:flex;align-items:baseline;gap:8px;margin:21px 0 4px}.count{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.stats small{color:var(--muted)}.progress{height:6px;background:#293241;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;width:100%;background:var(--blue);transition:width .2s}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.section-head h2{margin:0}.history-empty{margin:0;padding:16px 0;color:var(--muted);font-size:14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #303846;text-align:left}th{color:var(--muted);font-size:12px;font-weight:700}td:first-child,th:first-child{width:42px;color:var(--muted)}td:nth-child(2){font-weight:750;letter-spacing:.08em}.badge{display:inline-block;min-width:28px;padding:2px 7px;border-radius:20px;background:#283345;text-align:center;font-variant-numeric:tabular-nums}details{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}summary{width:max-content;color:var(--blue);font-size:13px;font-weight:650;cursor:pointer}.possibilities{max-height:190px;overflow:auto;margin:10px 0 0;padding:12px;background:#121924;border-radius:8px;color:#bdcbe0;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.hint{margin:13px 0 0;color:var(--muted);font-size:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:680px){main{padding:24px 14px 36px}.layout{grid-template-columns:1fr}.card{padding:18px}.guess{padding:13px 15px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top"><p class="eyebrow">Assistente de jogo</p><h1>Balls and Cows Solver</h1><p class="intro">Descubra o número secreto de 3 dígitos, sem repetir nenhum dígito.</p></header>
+  <div class="layout">
+    <section class="card" aria-labelledby="play-title">
+      <h2 id="play-title">Seu próximo chute</h2>
+      <div class="guess" aria-live="polite"><span class="guess-label">Tente este número</span><span class="digits" id="pick">---</span></div>
+      <div class="score">
+        <div class="field"><label>Strikes <span aria-hidden="true">·</span> posição certa</label><div class="choices" id="strikes" role="group" aria-label="Quantidade de strikes"></div></div>
+        <div class="field"><label>Balls <span aria-hidden="true">·</span> outra posição</label><div class="choices" id="balls" role="group" aria-label="Quantidade de balls"></div></div>
+      </div>
+      <div class="actions"><button class="btn primary" id="add" type="button">Registrar resultado</button><button class="btn" id="undo" type="button">Desfazer</button><button class="btn" id="reset" type="button">Reiniciar</button></div>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+      <div class="stats"><span class="count" id="left">1.000</span><small>possibilidades restantes</small></div><div class="progress" aria-hidden="true"><span id="progress"></span></div>
+      <details><summary>Ver possibilidades</summary><p class="possibilities" id="list"></p></details>
+      <p class="hint">Dica: “strike” é um dígito certo no lugar certo; “ball” é um dígito certo no lugar errado.</p>
+    </section>
+    <section class="card" aria-labelledby="history-title"><div class="section-head"><h2 id="history-title">Histórico</h2><span class="badge" id="rounds">0 jogadas</span></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Chute</th><th>Strikes</th><th>Balls</th></tr></thead><tbody id="history"></tbody></table></div><p class="history-empty" id="empty">Seus resultados aparecerão aqui depois do primeiro chute.</p></section>
+  </div>
+</main>
+<script>
+(() => {
+  const all=[];
+  for(let a=0;a<10;a++)for(let b=0;b<10;b++)for(let c=0;c<10;c++)if(a!==b&&a!==c&&b!==c)all.push(`${a}${b}${c}`);
+  let possibilities=[...all],current='',history=[],selectedStrikes=0,selectedBalls=0;
+  const $=id=>document.getElementById(id), pick=$('pick'),left=$('left'),list=$('list'),message=$('message');
+  function score(guess,secret){let strikes=0,balls=0;for(let i=0;i<3;i++){if(guess[i]===secret[i])strikes++;else if(secret.includes(guess[i]))balls++;}return `${strikes},${balls}`;}
+  function makeChoices(id,type){const container=$(id);for(let n=0;n<=3;n++){const button=document.createElement('button');button.type='button';button.className='choice';button.textContent=n;button.setAttribute('aria-label',`${n} ${type}`);button.setAttribute('aria-pressed',n===0?'true':'false');button.addEventListener('click',()=>{if(type==='strikes')selectedStrikes=n;else selectedBalls=n;container.querySelectorAll('button').forEach((item,i)=>item.setAttribute('aria-pressed',i===n?'true':'false'));syncChoices();message.textContent='';});container.append(button);}}
+  function selectGuess(){let best=Infinity,bestGuesses=[],candidates=possibilities.length>150?all:possibilities;for(const guess of candidates){const buckets=new Map();for(const secret of possibilities){const result=score(guess,secret);buckets.set(result,(buckets.get(result)||0)+1);}const worst=Math.max(...buckets.values());if(worst<best){best=worst;bestGuesses=[guess];}else if(worst===best)bestGuesses.push(guess);}return bestGuesses[Math.floor(Math.random()*bestGuesses.length)];}
+  function render(){
+    $('left').textContent=possibilities.length.toLocaleString('pt-BR');$('progress').style.width=`${possibilities.length/all.length*100}%`;
+    $('list').textContent=possibilities.slice(0,300).join(' · ')+(possibilities.length>300?` · … (+${(possibilities.length-300).toLocaleString('pt-BR')})`:'');
+    $('history').replaceChildren(...history.map((entry,i)=>{const tr=document.createElement('tr');for(const value of [i+1,entry.guess,entry.strikes,entry.balls]){const td=document.createElement('td');td.textContent=value;tr.append(td);}return tr;}));
+    $('rounds').textContent=`${history.length} ${history.length===1?'jogada':'jogadas'}`;$('empty').hidden=history.length>0;$('undo').disabled=history.length===0;
+    const solved=possibilities.length===1&&history.length>0&&history[history.length-1].strikes===3;
+    $('add').disabled=possibilities.length===0||solved;
+    pick.innerHTML=solved?`<span class="answer">${possibilities[0]} · descoberto!</span>`:(possibilities.length?current:'—');
+  }
+  function updateChoiceButtons(){for(const [id,value] of [['strikes',selectedStrikes],['balls',selectedBalls]])$(id).querySelectorAll('button').forEach((button,index)=>button.setAttribute('aria-pressed',index===value?'true':'false'));syncChoices();}
+  function syncChoices(){$('strikes').querySelectorAll('button').forEach((button,index)=>button.disabled=index+selectedBalls>3);$('balls').querySelectorAll('button').forEach((button,index)=>button.disabled=index+selectedStrikes>3);}
+  function add(){const strikes=selectedStrikes,balls=selectedBalls;if(strikes+balls>3){message.textContent='Strikes + balls não pode passar de 3. Confira o resultado e tente de novo.';return;}const filtered=possibilities.filter(secret=>score(current,secret)===`${strikes},${balls}`);if(!filtered.length){message.textContent='Esse resultado não combina com os anteriores. Confira os dados antes de registrar.';return;}history.push({possibilities:[...possibilities],guess:current,strikes,balls});possibilities=filtered;selectedStrikes=0;selectedBalls=0;updateChoiceButtons();message.textContent='';if(!(possibilities.length===1&&strikes===3))current=selectGuess();render();}
+  function reset(){possibilities=[...all];history=[];current=selectGuess();selectedStrikes=0;selectedBalls=0;updateChoiceButtons();message.textContent='';render();}
+  makeChoices('strikes','strikes');makeChoices('balls','balls');$('add').addEventListener('click',add);$('undo').addEventListener('click',()=>{if(!history.length)return;const previous=history.pop();possibilities=previous.possibilities;current=previous.guess;selectedStrikes=previous.strikes;selectedBalls=previous.balls;updateChoiceButtons();message.textContent='Último resultado desfeito.';render();});$('reset').addEventListener('click',reset);reset();
+})();
+</script>
+</body>
+</html>
